@@ -1,77 +1,86 @@
-// Kontaktní údaje z letáčku provozovatele.
-const kontakt = { email: "jirka.kusy@centrum.cz", telefon: "+420 732 612 365" };
+"use strict";
+
+const toggle = document.querySelector(".toggle");
+const header = document.querySelector("header");
+const menuOpen = () => toggle.getAttribute("aria-expanded") === "true";
+function setMenu(open) {
+  toggle.setAttribute("aria-expanded", String(open));
+}
+toggle.hidden = false;
+toggle.addEventListener("click", () => setMenu(!menuOpen()));
+document.addEventListener("click", event => {
+  if (!header.contains(event.target) || event.target.closest("a")) setMenu(false);
+});
+header.addEventListener("focusout", event => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+});
+document.addEventListener("keydown", event => {
+  if (menuOpen() && event.key === "Escape") {
+    setMenu(false);
+    toggle.focus();
+  }
+});
+function expandService() {
+  const panel = document.getElementById(location.hash.slice(1));
+  if (panel?.matches("details")) panel.open = true;
+}
+window.addEventListener("hashchange", expandService);
+expandService();
 
 const form = document.querySelector("#formular");
-const preview = document.querySelector("#navrh-poptavky");
-const message = document.querySelector("#text-poptavky");
-const feedback = document.querySelector("#zprava");
-const mailButton = document.querySelector("#odeslat");
-const contactList = document.querySelector("#kontakt");
-
-contactList.replaceChildren();
-
-for (const [value, href] of [
-  [kontakt.telefon, `tel:${kontakt.telefon.replace(/\s/g, "")}`],
-  [kontakt.email, `mailto:${kontakt.email}`],
-]) {
-  if (!value) continue;
-  const item = document.createElement("li");
-  const link = document.createElement("a");
-  link.textContent = value;
-  link.href = href;
-  item.append(link);
-  contactList.append(item);
-}
-contactList.hidden = !contactList.children.length;
-document.querySelector("#ukazka").hidden = Boolean(kontakt.email);
-
+const { sluzba, obec, popis } = form.elements;
+const preview = document.querySelector("#preview");
+const message = document.querySelector("#message");
+const send = document.querySelector("#send");
+const submit = form.querySelector('[type="submit"]');
+const feedback = form.querySelector('[role="status"]');
+const defaultHint = popis.placeholder;
 form.hidden = false;
 
-for (const name of ["obec", "popis"]) {
-  const field = form.elements.namedItem(name);
+function invalidateDraft() {
+  preview.hidden = true;
+  submit.hidden = false;
+  feedback.textContent = "";
+  send.removeAttribute("href");
+  popis.placeholder = sluzba.selectedOptions[0]?.dataset.hint || defaultHint;
+}
+form.addEventListener("input", invalidateDraft);
+sluzba.addEventListener("change", invalidateDraft);
+for (const link of document.querySelectorAll("[data-service]")) {
+  link.addEventListener("click", () => {
+    sluzba.value = link.dataset.service;
+    invalidateDraft();
+  });
+}
+for (const field of [obec, popis]) {
   field.addEventListener("input", () => {
     field.setCustomValidity(field.value && !field.value.trim() ? "Vyplňte prosím toto pole." : "");
   });
 }
-
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", event => {
   event.preventDefault();
-  const fields = new FormData(form);
-  const service = fields.get("sluzba");
-  const place = fields.get("obec").trim();
-  const details = fields.get("popis").trim();
-  const subject = `Poptávka zahradnických prací – ${service}`;
-
+  const service = sluzba.selectedOptions[0].textContent;
+  const subject = "Poptávka – " + service + " – " + obec.value.trim();
   message.value = [
-    "Dobrý den,",
-    "",
+    "Dobrý den, pane Kusý,", "",
     "mám zájem o zahradnické práce.",
-    "",
-    `Služba: ${service}`,
-    `Obec: ${place}`,
-    "",
-    details,
-    "",
-    "Děkuji a přeji hezký den.",
+    "Služba: " + service,
+    "Obec: " + obec.value.trim(), "",
+    popis.value.trim(), "", "Děkuji a přeji hezký den."
   ].join("\n");
-
-  if (kontakt.email) {
-    mailButton.href = `mailto:${kontakt.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.value)}`;
-    mailButton.hidden = false;
-  }
-
-  feedback.textContent = "";
+  send.href = document.querySelector("#mail").href + "?subject=" +
+    encodeURIComponent(subject) + "&body=" + encodeURIComponent(message.value);
   preview.hidden = false;
+  submit.hidden = true;
   message.focus();
 });
-
-document.querySelector("#kopirovat").addEventListener("click", async () => {
+document.querySelector("#copy").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(message.value);
     feedback.textContent = "Text poptávky je zkopírovaný.";
   } catch {
     message.focus();
     message.select();
-    feedback.textContent = "Text je označený. Zkopírujte ho pomocí nabídky nebo klávesové zkratky.";
+    feedback.textContent = "Text je označený. Zkopírujte ho v nabídce zařízení.";
   }
 });

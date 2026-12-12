@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>Kontrola zobrazení</title><style>body{display:flex;gap:12px}iframe{border:0;display:block}section{font:16px sans-serif}</style><script type=module>
+for (const w of [390,320,768,901,1440,480,600,1024,1280,1920,360,430,700,701,900]) {
+ const s=document.createElement("section"), frame=document.createElement("iframe"), report=document.createElement("p")
+ document.body.append(s);s.append(report,frame);frame.width=w;frame.height=950;frame.src="./"
+ frame.onload=async()=>{
+  const d=frame.contentDocument;await d.fonts.ready
+  const get=q=>d.querySelector(q), result=[]
+  for(const a of d.querySelectorAll('[data-service]')){
+   a.click();let form=get("form");form.elements.obec.value="Chrudim";form.elements.popis.value="Zahrada";form.requestSubmit()
+   if(!get("#send").href.startsWith("mailto:")||form.elements.sluzba.value!==a.dataset.service||get('#preview').hidden)result.push(a.dataset.service)
+  }
+  get('form').reset();get('select').dispatchEvent(new Event('change'));frame.contentWindow.scrollTo({top:0,behavior:"instant"})
+  report.textContent=w+" overflow="+(d.documentElement.scrollWidth-w)+" H1="+get("h1").offsetHeight+" tests="+(result.join()||"OK")
+ }
+}
+</script><body></body>
