@@ -65,6 +65,15 @@ em{color:var(--lime)}
 .label::before{content:"";height:2px;width:2.35rem;background:#89a944}
 h2{font-size:clamp(2.35rem,3.55vw,3.85rem)}
 .garden{display:block;width:100%;height:auto;border-radius:1.4rem;margin-top:2.1rem}
+.overview{margin-top:1rem;color:#425244}
+.seasons{border-top:1px solid var(--line)}
+.seasons small{font:400 .9rem/1.4 Zahrada,sans-serif;letter-spacing:0;color:var(--olive)}
+.seasons .detail{padding-left:0}
+.seasons h3{margin-top:0;color:var(--green)}
+.seasons h4{margin:1.15rem 0 .35rem;color:var(--green)}
+.seasons ul{margin-top:.35rem}
+.detail li+li{margin-top:.3rem}
+.faq details a{text-decoration:underline;text-underline-offset:.2em}
 .list{border-top:1px solid var(--line);align-self:start}
 details{border-bottom:1px solid var(--line)}
 summary{gap:1.2rem;list-style:none;padding-block:1.45rem;font:clamp(1.35rem,1.85vw,2rem)/1.22 var(--serif);letter-spacing:-.03em}
