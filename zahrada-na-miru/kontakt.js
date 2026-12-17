@@ -1,35 +1,5 @@
 "use strict";
 
-const toggle = document.querySelector(".toggle");
-const header = document.querySelector("header");
-const menuOpen = () => toggle.getAttribute("aria-expanded") === "true";
-function setMenu(open) {
-  toggle.setAttribute("aria-expanded", String(open));
-}
-toggle.hidden = false;
-toggle.addEventListener("click", () => {
-  setMenu(!menuOpen());
-  if (menuOpen()) document.querySelector("#menu a").focus({preventScroll: true});
-});
-document.addEventListener("click", event => {
-  if (!header.contains(event.target) || event.target.closest("a")) setMenu(false);
-});
-header.addEventListener("focusout", event => {
-  if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
-});
-document.addEventListener("keydown", event => {
-  if (menuOpen() && event.key === "Escape") {
-    setMenu(false);
-    toggle.focus();
-  }
-});
-function expandService() {
-  const panel = document.getElementById(location.hash.slice(1));
-  if (panel?.matches("details")) panel.open = true;
-}
-window.addEventListener("hashchange", expandService);
-expandService();
-
 const form = document.querySelector("#formular");
 const { sluzba, obec, popis } = form.elements;
 const preview = document.querySelector("#preview");
@@ -46,6 +16,11 @@ function invalidateDraft() {
   feedback.textContent = "";
   send.removeAttribute("href");
   popis.placeholder = sluzba.selectedOptions[0]?.dataset.hint || defaultHint;
+}
+const requested = new URLSearchParams(location.search).get("sluzba");
+if (requested && [...sluzba.options].some(option => option.value === requested)) {
+  sluzba.value = requested;
+  invalidateDraft();
 }
 form.addEventListener("input", invalidateDraft);
 sluzba.addEventListener("change", invalidateDraft);

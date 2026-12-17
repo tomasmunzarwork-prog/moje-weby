@@ -4,49 +4,64 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Realizace a údržba zahrad | Jiří Kusý</title>
-  <meta name="description" content="Zakládám a udržuji zahrady po celé České republice. Sekání, živé ploty, prořez i rizikové kácení. Kalkulace zdarma na 732 612 365.">
+  <meta name="description" content="Zakládám a udržuji zahrady po celé České republice. Postarám se o trávník, živý plot, prořez i rizikové kácení. Nezávazná kalkulace zdarma.">
   <meta name="theme-color" content="#fcfbf5">
+  <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://zahrada-na-miru.pages.dev/">
+  <meta property="og:url" content="https://zahrada-na-miru.pages.dev/">
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Vše kolem zahrady – Jiří Kusý">
-  <meta property="og:description" content="Zakládám a udržuji zahrady po celé České republice. Sekání, živé ploty, prořez i rizikové kácení. Kalkulace zdarma na 732 612 365.">
-  <meta property="og:url" content="https://zahrada-na-miru.pages.dev/">
+  <meta property="og:site_name" content="Vše kolem zahrady">
+  <meta property="og:title" content="Realizace a údržba zahrad | Jiří Kusý">
+  <meta property="og:description" content="Zakládám a udržuji zahrady po celé České republice. Postarám se o trávník, živý plot, prořez i rizikové kácení. Nezávazná kalkulace zdarma.">
   <meta property="og:image" content="https://zahrada-na-miru.pages.dev/assets/uvod.webp">
-  <link rel="icon" href="./assets/list.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/serif.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="./assets/serif-i.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./kontakt.js" defer></script>
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org", "@type":"Service", "name":"Realizace a údržba zahrad",
-    "url":"https://zahrada-na-miru.pages.dev/", "areaServed":{"@type":"Country","name":"Česká republika"},
-    "provider":{"@type":"Person","name":"Jiří Kusý","telephone":"+420732612365","email":"jirka.kusy@centrum.cz","jobTitle":"Zahradník"}
-  }
-  </script>
+  <meta property="og:image:alt" content="Zahradní cesta a kvetoucí záhony u rodinného domu">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HomeAndConstructionBusiness","@id":"https://zahrada-na-miru.pages.dev/#zahradnik","name":"Jiří Kusý – Vše kolem zahrady","url":"https://zahrada-na-miru.pages.dev/","telephone":"+420732612365","email":"jirka.kusy@centrum.cz","areaServed":{"@type":"Country","name":"Česká republika"},"image":"https://zahrada-na-miru.pages.dev/assets/uvod.webp"},{"@type":"WebSite","@id":"https://zahrada-na-miru.pages.dev/#web","name":"Vše kolem zahrady","url":"https://zahrada-na-miru.pages.dev/","inLanguage":"cs","publisher":{"@id":"https://zahrada-na-miru.pages.dev/#zahradnik"}},{"@type":"WebPage","@id":"https://zahrada-na-miru.pages.dev/#stranka","url":"https://zahrada-na-miru.pages.dev/","name":"Realizace a údržba zahrad | Jiří Kusý","description":"Zakládám a udržuji zahrady po celé České republice. Postarám se o trávník, živý plot, prořez i rizikové kácení. Nezávazná kalkulace zdarma.","inLanguage":"cs","isPartOf":{"@id":"https://zahrada-na-miru.pages.dev/#web"},"about":{"@id":"https://zahrada-na-miru.pages.dev/#zahradnik"},"image":"https://zahrada-na-miru.pages.dev/assets/uvod.webp"}]}</script>
+  <link rel="icon" href="/assets/list.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/serif.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/serif-i.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/menu.js" defer></script>
+  <script src="/kontakt.js" defer></script>
 </head>
 <body id="nahoru">
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#nahoru"><img src="./assets/list.svg" width="46" height="36" alt="">Vše kolem zahrady</a>
+      <a class="brand" href="/"><img src="/assets/list.svg" width="46" height="36" alt="">Vše kolem zahrady</a>
+      <button class="toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" hidden><svg aria-hidden="true" class="icon menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
       <nav id="menu" aria-label="Hlavní navigace">
-        <a href="#sluzby">Služby</a>
-        <a href="#postup">Jak pracuji</a>
-        <a href="#dotazy">Časté dotazy</a>
-        <a href="#poptavka">Kontakt</a>
+        <details class="submenu">
+          <summary>Služby <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="options">
+            <a href="/#sluzby">Přehled služeb</a>
+            <a href="/realizace-zahrad/">Realizace zahrad</a>
+            <a href="/udrzba-zahrad/">Údržba zahrad</a>
+            <a href="/pece-o-zelen/">Péče o zeleň</a>
+            <a href="/rizikove-kaceni/">Rizikové kácení</a>
+            <a href="/dalsi-prace/">Další práce kolem domu</a>
+            <a href="/#sezony">Sezónní péče</a>
+          </div>
+        </details>
+        <a href="/#postup">Jak pracuji</a>
+        <a href="/reference/">Reference</a>
+        <a href="/#dotazy">Časté dotazy</a>
+        <a href="/kontakt/">Kontakt</a>
       </nav>
       <a class="btn call" href="tel:+420732612365" aria-label="Zavolat Jiřímu Kusému na 732 612 365"><svg aria-hidden="true" class="icon phone" viewBox="0 0 24 24"><path d="M7 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a16 16 0 0 1-7-7l2-2z"/></svg><span>732 612 365</span></a>
-      <button class="toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" hidden><svg aria-hidden="true" class="icon menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
     </div>
   </header>
   <main id="obsah">
     <section class="hero" aria-labelledby="uvod">
-      <img class="scene" src="./assets/uvod.webp" alt="" width="1962" height="801" fetchpriority="high">
+      <picture>
+        <source media="(max-width: 700px)" type="image/avif" srcset="/assets/uvod-mobil.avif">
+        <source media="(max-width: 1350px)" type="image/avif" srcset="/assets/uvod-1350.avif">
+        <source type="image/avif" srcset="/assets/uvod-1962.avif">
+        <img class="scene" src="/assets/uvod.webp" alt="Zahradní cesta z kamenných šlapáků mezi trávníkem, levandulí a hortenziemi" width="1962" height="801" fetchpriority="high">
+      </picture>
       <div class="wrap">
         <p class="area"><svg aria-hidden="true" class="icon pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg> Po celé České republice</p>
-        <h1 id="uvod">Realizace a<br><em>údržba zahrad</em></h1>
+        <h1 id="uvod">Realizace a <br><em>údržba zahrad</em></h1>
         <p class="intro">Jsem Jiří Kusý. Založím vám zahradu a&nbsp;postarám se o&nbsp;ni po celý rok. Zajistím i&nbsp;rizikové kácení.</p>
         <div class="actions">
           <a class="btn bright" href="#poptavka">Kalkulace zdarma <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
@@ -61,7 +76,10 @@
           <h2 id="nabidka">Co pro vaši zahradu zařídím</h2>
           <p class="overview">Postarám se o&nbsp;vaši zahradu od založení nového trávníku přes pravidelnou sezónní údržbu až po rizikové kácení a&nbsp;úpravy kolem domu.</p>
         </div>
-        <img class="garden" src="./assets/zahrada.webp" width="869" height="599" loading="lazy" alt="Trávník mezi kvetoucími záhony a kamennou cestičkou">
+        <picture class="garden">
+          <source type="image/avif" srcset="/assets/zahrada-540.avif 540w, /assets/zahrada-869.avif 869w" sizes="(max-width: 900px) 90vw, 38vw">
+          <img src="/assets/zahrada.webp" width="869" height="599" loading="lazy" alt="Trávník mezi kvetoucími záhony a kamennou cestičkou">
+        </picture>
       </div>
       <div class="list">
         <details id="realizace" name="sluzby" open>
@@ -75,7 +93,10 @@
               <li>Zakládání trávníků</li>
               <li>Výsadba stromů a keřů</li>
             </ul>
-            <a class="link" href="#poptavka" data-service="realizace">Poptat realizaci zahrady <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <div class="service-links">
+              <a class="link info" href="/realizace-zahrad/" aria-label="Více informací – Realizace zahrad">Více informací</a>
+              <a class="link" href="#poptavka" data-service="realizace">Poptat realizaci zahrady <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            </div>
           </div>
         </details>
         <details id="udrzba" name="sluzby" >
@@ -89,7 +110,10 @@
               <li>Stříhání keřů a živých plotů</li>
               <li>Jarní úklid a příprava zahrady na zimu</li>
             </ul>
-            <a class="link" href="#poptavka" data-service="udrzba">Poptat údržbu zahrady <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <div class="service-links">
+              <a class="link info" href="/udrzba-zahrad/" aria-label="Více informací – Údržba zahrad">Více informací</a>
+              <a class="link" href="#poptavka" data-service="udrzba">Poptat údržbu zahrady <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            </div>
           </div>
         </details>
         <details id="zelen" name="sluzby" >
@@ -103,7 +127,10 @@
               <li>Výsadba a péče o mladé stromky</li>
               <li>Odstranění náletových dřevin</li>
             </ul>
-            <a class="link" href="#poptavka" data-service="zelen">Poptat péči o zeleň <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <div class="service-links">
+              <a class="link info" href="/pece-o-zelen/" aria-label="Více informací – Péče o zeleň">Více informací</a>
+              <a class="link" href="#poptavka" data-service="zelen">Poptat péči o zeleň <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            </div>
           </div>
         </details>
         <details id="kaceni" name="sluzby" >
@@ -117,7 +144,10 @@
               <li>Zpracování nebo odvoz dřeva a větví</li>
               <li>Úklid pozemku po kácení</li>
             </ul>
-            <a class="link" href="#poptavka" data-service="kaceni">Poptat rizikové kácení <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <div class="service-links">
+              <a class="link info" href="/rizikove-kaceni/" aria-label="Více informací – Rizikové kácení">Více informací</a>
+              <a class="link" href="#poptavka" data-service="kaceni">Poptat rizikové kácení <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            </div>
           </div>
         </details>
         <details id="ostatni" name="sluzby" >
@@ -131,7 +161,10 @@
               <li>Vyklízení a obnova zanedbaných pozemků</li>
               <li>Štěpkování větví a odvoz zeleného odpadu</li>
             </ul>
-            <a class="link" href="#poptavka" data-service="ostatni">Poptat další práce <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <div class="service-links">
+              <a class="link info" href="/dalsi-prace/" aria-label="Více informací – Další práce kolem domu">Více informací</a>
+              <a class="link" href="#poptavka" data-service="ostatni">Poptat další práce <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            </div>
           </div>
         </details>
       </div>
@@ -228,7 +261,7 @@
       <div><p class="label">Časté dotazy</p><h2 id="otazky">Co vás zajímá</h2></div>
       <div class="list">
 <details><summary>Kolik bude práce stát?<svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><p>Cena záleží na rozsahu práce, stavu pozemku a přístupu na zahradu. Nejraději si místo prohlédnu osobně. Kalkulaci připravím zdarma a nezávazně.</p></details>
-<details><summary>Co si mám připravit k poptávce?<svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><p>Stačí obec a stručný popis práce. U trávníku pomůže přibližná plocha, u živého plotu délka a výška. Fotky můžete přiložit přímo v e-mailu.</p></details>
+<details><summary>Co si mám připravit k poptávce?<svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><p>Stačí obec a stručný popis práce. U trávníku pomůže přibližná plocha, u živého plotu délka a výška. Fotky můžete přiložit přímo v e-mailu. <a href="/reference/#fotky">Jaké fotky mi pomohou?</a></p></details>
 <details><summary>Domluvíme se i na pravidelné údržbě?<svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><p>Ano. Při obhlídce se domluvíme, jak často budu jezdit a&nbsp;které práce mi chcete přenechat. Podívejte se, <a href="#sezony">jak se o&nbsp;zahradu postarám během roku</a>.</p></details></div>
     </section>
     <section class="contact" id="poptavka" aria-labelledby="kontakt">
@@ -242,7 +275,7 @@
             <a href="mailto:jirka.kusy@centrum.cz" id="mail"><svg aria-hidden="true" class="icon mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></svg> jirka.kusy@centrum.cz</a>
           </address>
         </div>
-        <form id="formular" hidden>
+        <form id="formular" autocomplete="off" hidden>
           <div class="pair">
             <label>Služba<select name="sluzba" required>
               <option value="">Vyberte službu</option>
@@ -265,7 +298,7 @@
           <p class="hint">Zprávu si nejdřív zkontrolujete. Odešlete ji až ve své e‑mailové aplikaci, kde můžete přiložit i&nbsp;fotky.</p>
           <button type="submit" class="btn">Připravit e-mail <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
           <div id="preview" hidden>
-            <label>Text poptávky<textarea id="message" rows="6" readonly></textarea></label>
+            <label>Text poptávky<textarea id="message" name="zprava" rows="6" readonly></textarea></label>
             <div class="actions">
               <a class="btn" id="send">Otevřít e-mail <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
               <button type="button" class="link" id="copy">Zkopírovat text</button>
@@ -277,6 +310,11 @@
       </div>
     </section>
   </main>
-  <footer class="wrap"><a class="brand" href="#nahoru"><img src="./assets/list.svg" width="46" height="36" alt="">Vše kolem zahrady</a><span>Jiří Kusý · Zahradnické práce</span><a class="link" href="#nahoru">Zpět nahoru <svg aria-hidden="true" class="icon down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></footer>
+  <footer class="wrap">
+    <a class="brand" href="/"><img src="/assets/list.svg" width="46" height="36" alt="">Vše kolem zahrady</a>
+    <span>Jiří Kusý · Zahradnické práce</span>
+    <nav aria-label="Odkazy v patičce"><a href="/#sluzby">Služby</a><a href="/reference/">Reference</a><a href="/kontakt/">Kontakt</a></nav>
+    <a class="link" href="#nahoru">Zpět nahoru <svg aria-hidden="true" class="icon down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zahrada-na-miru.pages.dev/sitemap.xml
