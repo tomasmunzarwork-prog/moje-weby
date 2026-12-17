@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Realizace a údržba zahrad | Jiří Kusý – Chrudim, Pardubice a Vysoké Mýto</title>
-  <meta name="description" content="Zakládám a udržuji zahrady v Chrudimi, Pardubicích, Vysokém Mýtě a okolí. Sekání, živé ploty, prořez i rizikové kácení. Kalkulace zdarma na 732 612 365.">
+  <title>Realizace a údržba zahrad | Jiří Kusý</title>
+  <meta name="description" content="Zakládám a udržuji zahrady po celé České republice. Sekání, živé ploty, prořez i rizikové kácení. Kalkulace zdarma na 732 612 365.">
   <meta name="theme-color" content="#fcfbf5">
   <link rel="canonical" href="https://zahrada-na-miru.pages.dev/">
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Vše kolem zahrady – Jiří Kusý">
-  <meta property="og:description" content="Zakládám a udržuji zahrady v Chrudimi, Pardubicích, Vysokém Mýtě a okolí. Sekání, živé ploty, prořez i rizikové kácení. Kalkulace zdarma na 732 612 365.">
+  <meta property="og:description" content="Zakládám a udržuji zahrady po celé České republice. Sekání, živé ploty, prořez i rizikové kácení. Kalkulace zdarma na 732 612 365.">
   <meta property="og:url" content="https://zahrada-na-miru.pages.dev/">
   <meta property="og:image" content="https://zahrada-na-miru.pages.dev/assets/uvod.webp">
   <link rel="icon" href="./assets/list.svg" type="image/svg+xml">
@@ -21,7 +21,7 @@
   <script type="application/ld+json">
   {
     "@context":"https://schema.org", "@type":"Service", "name":"Realizace a údržba zahrad",
-    "url":"https://zahrada-na-miru.pages.dev/", "areaServed":["Chrudim","Pardubice","Vysoké Mýto"],
+    "url":"https://zahrada-na-miru.pages.dev/", "areaServed":{"@type":"Country","name":"Česká republika"},
     "provider":{"@type":"Person","name":"Jiří Kusý","telephone":"+420732612365","email":"jirka.kusy@centrum.cz","jobTitle":"Zahradník"}
   }
   </script>
@@ -45,7 +45,7 @@
     <section class="hero" aria-labelledby="uvod">
       <img class="scene" src="./assets/uvod.webp" alt="" width="1962" height="801" fetchpriority="high">
       <div class="wrap">
-        <p class="area"><svg aria-hidden="true" class="icon pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg> Chrudim, Pardubice, Vysoké Mýto a okolí</p>
+        <p class="area"><svg aria-hidden="true" class="icon pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg> Po celé České republice</p>
         <h1 id="uvod">Realizace a<br><em>údržba zahrad</em></h1>
         <p class="intro">Jsem Jiří Kusý. Založím vám zahradu a&nbsp;postarám se o&nbsp;ni po celý rok. Zajistím i&nbsp;rizikové kácení.</p>
         <div class="actions">
@@ -116,7 +116,7 @@
     </section>
     <section class="wrap split faq" id="dotazy" aria-labelledby="otazky">
       <div><p class="label">Časté dotazy</p><h2 id="otazky">Co vás zajímá</h2></div>
-      <div class="list"><details><summary>Kam dojíždíte?<svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><p>Pracuji v Chrudimi, Pardubicích, Vysokém Mýtě a okolních obcích. U větších zakázek se můžeme domluvit i na delším dojezdu.</p></details>
+      <div class="list">
 <details><summary>Kolik bude práce stát?<svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><p>Cena záleží na rozsahu práce, stavu pozemku a přístupu na zahradu. Nejraději si místo prohlédnu osobně. Kalkulaci připravím zdarma a nezávazně.</p></details>
 <details><summary>Co si mám připravit k poptávce?<svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><p>Stačí obec a stručný popis práce. U trávníku pomůže přibližná plocha, u živého plotu délka a výška. Fotky můžete přiložit přímo v e-mailu.</p></details>
 <details><summary>Jak vypadá pravidelná péče během roku?<svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary>
@@ -149,7 +149,7 @@
             <option value="ostatni" data-hint="Např. opravit 12 metrů drátěného plotu…">Další práce kolem domu</option>
               <option value="vice">Více služeb</option>
             </select></label>
-            <label>Obec<input name="obec" autocomplete="address-level2" placeholder="Např. Pardubice…" required maxlength="100"></label>
+            <label>Obec<input name="obec" autocomplete="address-level2" placeholder="Město nebo obec…" required maxlength="100"></label>
           </div>
           <label>Co potřebujete udělat?<textarea name="popis" rows="4" placeholder="Např. posekat 400 m² trávy…" required maxlength="1200"></textarea></label>
           <p class="hint">Zprávu si nejdřív zkontrolujete. Odešlete ji až ve své e‑mailové aplikaci, kde můžete přiložit i&nbsp;fotky.</p>
