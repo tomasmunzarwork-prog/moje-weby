@@ -1,0 +1,57 @@
+// Pusťte z této složky příkazem node --test overit.test.mjs.
+import {readFileSync} from 'node:fs';
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {initial, validate, renderSite, Problem, photos} from './obsah.mjs';
+
+const read = file=>readFileSync(new URL('../../zahrada-na-miru/'+file,import.meta.url),'utf8');
+const home=read('index.html');
+const base=initial(home);
+const render=d=>renderSite(home,base,validate(d,base));
+const page=(site,slug)=>site.html(site.pages.find(p=>p.slug===slug));
+test('Výchozí web je shodný s původní statickou verzí',()=>{
+  const site=render(base);
+  for(const p of site.pages)assert.equal(site.html(p),read((p.slug?p.slug+'/':'')+'index.html'));
+  assert.equal(site.html(site.notFound),read('404.html'));
+  assert.equal(site.sitemap,read('sitemap.xml'));
+});
+test('Kontaktní údaje jsou jednotné v hlavičce, formuláři a strukturovaných datech',()=>{
+  const site=render({...base,phone:'123456789',email:'kontakt@example.org'});
+  for(const p of site.pages){
+    const html=site.html(p);
+    assert.ok(html.includes('href="tel:+420123456789"'));
+    assert.ok(html.includes('kontakt@example.org'));
+    assert.ok(!html.includes(base.email));
+  }
+});
+test('Správce upravuje pouze text a ověřené identifikátory',()=>{
+  for(const update of [
+    d=>{d.email='text bez zavináče'}, d=>{d.text.lead='<strong>Nadpis</strong>'},
+    d=>{d.services[0].slug='../stranka'}, d=>{d.services[0].id='neexistuje'},
+    d=>{d.services[0].cover='https://example.org/fotka'}, d=>{d.services[0].name=''},
+    d=>{d.services.push(d.services[0])}, d=>{d.phone='123'}
+  ]){
+    const copy=structuredClone(base);
+    update(copy);assert.throws(()=>validate(copy,base),Problem);
+  }
+  const d=structuredClone(base);
+  d.services[0].name='Trávník & "záhon"';d.services[0].heading='mimo povolená pole';
+  const site=render(d);
+  assert.match(page(site,''),/Trávník &amp; &quot;záhon&quot;/);
+  assert.doesNotMatch(page(site,d.services[0].slug),/mimo povolená pole/);
+});
+test('Po odebrání služby nezůstává v nabídce, mapě ani v souvisejících odkazech',()=>{
+  const data=structuredClone(base);
+  const old=data.services.shift();
+  const site=render(data);
+  assert.ok(!site.sitemap.includes('/'+old.slug+'/'));
+  for(const p of site.pages)assert.ok(!site.html(p).includes('href="/'+old.slug+'/'));
+});
+test('Zachování fotografií v historii a správná vazba na službu',()=>{
+  const data=structuredClone(base),id='f'.repeat(64);
+  data.jobs=[{id:'a'.repeat(24),service:data.services[0].id,place:'Místo',description:'Popis',before:'',after:id,alt:''}];
+  assert.deepEqual(photos(data),[id]);
+  assert.match(page(render(data),'reference'),/id="prace-/);
+  data.services.shift();
+  assert.throws(()=>validate(data,base),Problem);
+});

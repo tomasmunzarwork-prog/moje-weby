@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#fcfbf5">
+  <meta name="referrer" content="no-referrer">
+  <title>Správa webu | Vše kolem zahrady</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/list.svg">
+  <link rel="stylesheet" href="/admin/sprava.css">
+  <script defer src="/admin/sprava.js"></script>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <span class="brand"><img src="/assets/list.svg" width="44" height="35" alt="">Vše kolem zahrady</span>
+      <a href="/" target="_blank" rel="noopener noreferrer" class="view">Otevřít web <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button id="leave" type="button" class="quiet" hidden>Odhlásit</button>
+    </div>
+  </header>
+  <div id="status" role="status" aria-live="polite"></div>
+  <main id="app" tabindex="-1">
+    <h1>Správa webu</h1>
+    <p>Ověřuji přihlášení…</p>
+    <noscript>Pro správu webu prosím zapněte JavaScript.</noscript>
+  </main>
+  <dialog aria-labelledby="question">
+    <h2 id="question"></h2>
+    <p id="reason"></p>
+    <form method="dialog" class="actions">
+      <button type="submit" class="quiet" value="cancel" autofocus>Zpět</button>
+      <button type="submit" class="danger" value="yes" id="confirm">Odebrat</button>
+    </form>
+  </dialog>
+</body>
+</html>

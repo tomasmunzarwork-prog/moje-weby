@@ -1,0 +1,16 @@
+{
+  "name": "zahrada-sprava",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node sestavit.cjs",
+    "test": "node --test overit.test.mjs"
+  },
+  "dependencies": {
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.2.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
