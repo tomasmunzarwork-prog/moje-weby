@@ -49,6 +49,16 @@ test('Výchozí web je shodný s původní statickou verzí',()=>{
   assert.equal(site.html(site.notFound),read('404.html'));
   assert.equal(site.sitemap,read('sitemap.xml'));
 });
+test('Fotky i zvětšené náhledy fungují v prohlížečích bez AVIF',()=>{
+  const site=render(base);
+  for(const p of site.pages){
+    const html=site.html(p);
+    assert.doesNotMatch(html,/<(?:img|a)\b[^>]*\b(?:src|href)="[^"]*\.avif"/i,p.slug);
+    for(const [source] of html.matchAll(/<source\b[^>]*\.avif[^>]*>/gi)){
+      assert.match(source,/type="image\/avif"/,p.slug);
+    }
+  }
+});
 test('Kontaktní údaje jsou jednotné v hlavičce, formuláři a strukturovaných datech',()=>{
   const site=render({...base,phone:'123456789',email:'kontakt@example.org'});
   for(const p of site.pages){

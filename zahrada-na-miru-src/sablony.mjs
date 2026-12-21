@@ -152,7 +152,12 @@ function servicePage(item) {
       <div>
         <p class="label">Co služba zahrnuje</p>
         <h2>${text(item.scope)}</h2>
-        ${item.illustration ? `<img class="service-photo" src="${photoURL(item.illustration)}" width="880" height="594" loading="lazy" alt="${esc(item.scope)}">` : `<picture class="secondary"><source media="(max-width: 480px)" srcset="/assets/${photo}-480.avif"><img class="service-photo" src="/assets/${photo}-880.avif" srcset="/assets/${photo}-480.avif 480w, /assets/${photo}-880.avif 880w" sizes="(max-width: 900px) 90vw, 38vw" width="880" height="594" loading="lazy" decoding="async" fetchpriority="low" alt="${esc(photoAlt)}"></picture>`}
+        ${item.illustration ? `<img class="service-photo" src="${photoURL(item.illustration)}" width="880" height="594" loading="lazy" alt="${esc(item.scope)}">` : `<picture class="secondary">
+          <source type="image/avif" media="(max-width: 480px)" srcset="/assets/${photo}-480.avif">
+          <source type="image/avif" srcset="/assets/${photo}-480.avif 480w, /assets/${photo}-880.avif 880w" sizes="(max-width: 900px) 90vw, 38vw">
+          <source media="(max-width: 480px)" srcset="/assets/${photo}-480.webp">
+          <img class="service-photo" src="/assets/${photo}-880.webp" width="880" height="594" loading="lazy" decoding="async" fetchpriority="low" alt="${esc(photoAlt)}">
+        </picture>`}
       </div>
       <div class="work-list">
         ${item.tasks.map(([title, copy]) => `<div><h3>${text(title)}</h3><p>${text(copy)}</p></div>`).join('\n        ')}
@@ -181,10 +186,11 @@ function servicePage(item) {
   </main>`;
 }
 
-function photoLink(src, alt, label, preview, lazy, priority = false) {
+function photoLink(src, alt, label, preview, lazy, priority = false, avif = '') {
   const caption = label === 'Zvětšit' ? alt : label + ' – ' + alt;
+  const image = `<img width="880" height="594" src="${esc(preview || src)}" alt="${esc(caption)}"${lazy ? ' loading="lazy"' : priority ? ' fetchpriority="high"' : ''}>`;
   return `<a href="${esc(src)}" class="enlarge" aria-label="Zvětšit fotografii – ${esc(caption)}">
-    <img width="880" height="594" src="${esc(preview || src)}" alt="${esc(caption)}"${lazy ? ' loading="lazy"' : priority ? ' fetchpriority="high"' : ''}>
+    ${avif ? `<picture><source type="image/avif" srcset="${esc(avif)}-480.avif">${image}</picture>` : image}
     <span>${esc(label)} <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8m-4-4v8"/></svg></span>
   </a>`;
 }
@@ -236,7 +242,7 @@ function referencePage() {
       <p class="overview">Na těchto ilustračních snímcích vám ukážu, co na své zahradě vyfotit. Fotky pak můžete přiložit přímo k poptávce.</p>
       <div class="examples">
         ${guide.map(([src,alt,label,copy], i) => `<div>
-          ${photoLink('/assets/' + src + '-880.avif', alt, 'Zvětšit', '/assets/' + src + '-480.avif', !!zakazky.length || i > 0, i === 0)}
+          ${photoLink('/assets/' + src + '-880.webp', alt, 'Zvětšit', '/assets/' + src + '-480.webp', !!zakazky.length || i > 0, i === 0, '/assets/' + src)}
           <h3>${text(label)}</h3><p>${text(copy)}</p>
         </div>`).join('\n        ')}
       </div>

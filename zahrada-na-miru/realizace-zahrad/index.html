@@ -72,7 +72,12 @@
       <div>
         <p class="label">Co služba zahrnuje</p>
         <h2>Od holé půdy po první sečení</h2>
-        <picture class="secondary"><source media="(max-width: 480px)" srcset="/assets/zahony-480.avif"><img class="service-photo" src="/assets/zahony-880.avif" srcset="/assets/zahony-480.avif 480w, /assets/zahony-880.avif 880w" sizes="(max-width: 900px) 90vw, 38vw" width="880" height="594" loading="lazy" decoding="async" fetchpriority="low" alt="Kamenné šlapáky mezi trvalkovými záhony vedou k posezení pod stromem"></picture>
+        <picture class="secondary">
+          <source type="image/avif" media="(max-width: 480px)" srcset="/assets/zahony-480.avif">
+          <source type="image/avif" srcset="/assets/zahony-480.avif 480w, /assets/zahony-880.avif 880w" sizes="(max-width: 900px) 90vw, 38vw">
+          <source media="(max-width: 480px)" srcset="/assets/zahony-480.webp">
+          <img class="service-photo" src="/assets/zahony-880.webp" width="880" height="594" loading="lazy" decoding="async" fetchpriority="low" alt="Kamenné šlapáky mezi trvalkovými záhony vedou k posezení pod stromem">
+        </picture>
       </div>
       <div class="work-list">
         <div><h3>Zahrady na klíč</h3><p>Na místě si projdeme, kudy chodíte od domu, kde chcete sedět a&nbsp;kolik místa má zůstat dětem nebo psovi. Podle toho rozvrhnu trávník, záhony i&nbsp;výsadbu, která časem vytvoří stín.</p></div>

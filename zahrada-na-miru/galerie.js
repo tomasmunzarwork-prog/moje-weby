@@ -13,8 +13,10 @@ if (viewer.showModal) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const image = new Image();
-      image.alt = link.querySelector("img").alt;
-      image.src = link.href;
+      const preview = link.querySelector("img");
+      image.alt = preview.alt;
+      image.src = preview.currentSrc.endsWith("-480.avif") && link.querySelector("picture")
+        ? link.href.replace(/\.webp$/, ".avif") : link.href;
       caption.textContent = image.alt;
       box.replaceChildren(image);
       viewer.showModal();

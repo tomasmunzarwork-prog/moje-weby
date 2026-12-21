@@ -48,7 +48,10 @@ main.login{width:min(90%,66rem);display:grid;grid-template-columns:1fr 1fr;gap:c
 .heading{justify-content:space-between;margin-bottom:1.8rem;flex-wrap:wrap}
 .heading p{margin-top:.5rem}
 .back{margin-bottom:1.1rem;font-size:1rem}
-.banner{background:linear-gradient(90deg,#0b2a1ad9,#0b2a1aad 45%,#10251508 95%),url('/assets/uvod-1350.avif') center 53% / cover;color:white;padding:clamp(1.5rem,4vw,2.6rem);border-radius:1.5rem;margin:1.6rem 0 1.8rem}
+.banner{--shade:linear-gradient(90deg,#0b2a1ad9,#0b2a1aad 45%,#10251508 95%);background:var(--shade),url('/assets/uvod.webp') center 53% / cover;color:white;padding:clamp(1.5rem,4vw,2.6rem);border-radius:1.5rem;margin:1.6rem 0 1.8rem}
+@supports (background-image:image-set(url("a") type("image/avif"))){
+  .banner{background-image:var(--shade),image-set(url('/assets/uvod-1350.avif') type('image/avif'),url('/assets/uvod.webp') type('image/webp'))}
+}
 .banner .primary{background:var(--lime);color:var(--green);margin-top:1.3rem}
 .banner .primary:hover{background:#e2ffa0}
 .row{width:100%;text-align:left;background:none;border-top:1px solid var(--line);min-height:5rem;padding:1.1rem .35rem;gap:1.15rem}

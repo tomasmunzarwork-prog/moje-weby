@@ -72,7 +72,12 @@
       <div>
         <p class="label">Co služba zahrnuje</p>
         <h2>Trávník, živý plot i&nbsp;sezónní úklid</h2>
-        <picture class="secondary"><source media="(max-width: 480px)" srcset="/assets/travnik-480.avif"><img class="service-photo" src="/assets/travnik-880.avif" srcset="/assets/travnik-480.avif 480w, /assets/travnik-880.avif 880w" sizes="(max-width: 900px) 90vw, 38vw" width="880" height="594" loading="lazy" decoding="async" fetchpriority="low" alt="Pravidelně sečený pás trávníku mezi dvěma vysokými živými ploty"></picture>
+        <picture class="secondary">
+          <source type="image/avif" media="(max-width: 480px)" srcset="/assets/travnik-480.avif">
+          <source type="image/avif" srcset="/assets/travnik-480.avif 480w, /assets/travnik-880.avif 880w" sizes="(max-width: 900px) 90vw, 38vw">
+          <source media="(max-width: 480px)" srcset="/assets/travnik-480.webp">
+          <img class="service-photo" src="/assets/travnik-880.webp" width="880" height="594" loading="lazy" decoding="async" fetchpriority="low" alt="Pravidelně sečený pás trávníku mezi dvěma vysokými živými ploty">
+        </picture>
       </div>
       <div class="work-list">
         <div><h3>Sekání trávy a&nbsp;začištění okrajů</h3><p>Na volné ploše trávu posekám a&nbsp;kolem záhonů, stromů a&nbsp;obrubníků začistím okraje. Domluvíme se, jestli posečenou trávu nechám na vašem kompostu, nebo ji odvezu.</p></div>

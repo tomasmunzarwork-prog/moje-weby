@@ -115,7 +115,7 @@ h3{font-size:clamp(1.5rem,2vw,2rem);margin:.7rem 0}
 .contact h2 em{display:block}
 .contact .split>div>p:not(.label){max-width:25rem;font-size:1.12rem}
 address{margin-top:2.2rem;font:1.55rem var(--serif)}
-address a{gap:.8rem;min-height:46px;width:fit-content;font:700 1.14rem Zahrada,sans-serif}
+address a{gap:.8rem;min-height:46px;width:fit-content;max-width:100%;overflow-wrap:anywhere;font:700 1.14rem Zahrada,sans-serif}
 address a:first-child{margin-top:.7rem}
 address .icon{color:var(--lime)}
 form{align-self:start;background:var(--paper);color:var(--green);border-radius:1.4rem;padding:clamp(1.25rem,3vw,3rem)}
@@ -148,17 +148,17 @@ footer .down{transform:rotate(180deg)}
   .pair{display:block}
   .hero::after{background:linear-gradient(90deg,#081f13e8,#0b2617b5 49%,#0928180a)}
 }
-@media(min-width:991px){
+@media(min-width:991px) and (min-width:61.875em){
   .options{max-height:calc(100dvh - var(--bar-height));overflow:auto;overscroll-behavior:contain}
 }
-@media(max-width:990px) and (scripting:none){
-  header{position:relative}
-  html{scroll-padding-top:1rem}
-}
-@media(max-width:990px) and (scripting:enabled){
-  .toggle[hidden] + #menu{display:none}
-}
-@media(max-width:990px){
+@media(max-width:990px),(max-width:61.875em){
+  @media(scripting:none){
+    header{position:relative}
+    html{scroll-padding-top:1rem}
+  }
+  @media(scripting:enabled){
+    .toggle[hidden] + #menu{display:none}
+  }
   :root{--bar-height:4.7rem}
   .bar{flex-wrap:wrap;gap:.65rem}
   .call{margin-left:auto;order:1}
@@ -181,15 +181,17 @@ footer .down{transform:rotate(180deg)}
   ol{gap:1.5rem}
   footer nav{order:2;flex-basis:100%}
 }
-@media(max-width:700px){
-  .wrap{width:89%}
+@media(max-width:700px),(max-width:43.75em){
   :root{--bar-height:4.35rem}
   .bar{gap:.45rem}
-  .brand{font-size:1.2rem;gap:.38rem}
-  .brand img{width:2.1rem}
+  .brand{font-size:min(1.2rem,5.25vw);gap:.38rem}
+  .brand img{width:min(2.1rem,9vw)}
   .call,.toggle:not([hidden]){width:44px;min-height:44px;padding:0}
   .call span{display:none}
   .call .phone{width:1.23rem}
+}
+@media(max-width:700px){
+  .wrap{width:89%}
   footer nav{gap:1.1rem;flex-wrap:wrap}
   nav a,.submenu summary{font-size:.94rem}
   .hero{min-height:clamp(34rem,72svh,39rem);align-items:end;padding-block:5.5rem 3.15rem}
@@ -218,8 +220,8 @@ footer .down{transform:rotate(180deg)}
   .intro{max-width:23em}
 }
 @media(max-width:360px){
-  .brand{font-size:1.05rem}
-  .brand img{width:1.65rem}
+  .brand{font-size:min(1.05rem,5.25vw)}
+  .brand img{width:min(1.65rem,8.25vw)}
   h1{font-size:11.5vw}
   .area{font-size:.76rem}
   address a{font-size:1rem}
@@ -272,6 +274,7 @@ footer .down{transform:rotate(180deg)}
 .job .overview{max-width:44rem}
 .comparison{grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr))}
 .enlarge{display:block;position:relative;cursor:zoom-in;border-radius:1.25rem}
+.enlarge picture{display:block;border-radius:inherit}
 .enlarge img{display:block;width:100%;height:auto;aspect-ratio:40/27;object-fit:cover;border-radius:inherit}
 .enlarge span{position:absolute;bottom:.85rem;right:.85rem;display:flex;align-items:center;gap:.45rem;background:var(--paper);color:var(--green);padding:.5rem .85rem;font-size:.9rem;font-weight:700;border-radius:2rem}
 .enlarge:hover span{background:var(--lime)}

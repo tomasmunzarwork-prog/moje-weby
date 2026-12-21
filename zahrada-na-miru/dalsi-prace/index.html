@@ -72,7 +72,12 @@
       <div>
         <p class="label">Co služba zahrnuje</p>
         <h2>Od vyklizení pozemku po novou cestu</h2>
-        <picture class="secondary"><source media="(max-width: 480px)" srcset="/assets/drevo-480.avif"><img class="service-photo" src="/assets/drevo-880.avif" srcset="/assets/drevo-480.avif 480w, /assets/drevo-880.avif 880w" sizes="(max-width: 900px) 90vw, 38vw" width="880" height="594" loading="lazy" decoding="async" fetchpriority="low" alt="Nařezané kusy dřeva připravené k dalšímu zpracování"></picture>
+        <picture class="secondary">
+          <source type="image/avif" media="(max-width: 480px)" srcset="/assets/drevo-480.avif">
+          <source type="image/avif" srcset="/assets/drevo-480.avif 480w, /assets/drevo-880.avif 880w" sizes="(max-width: 900px) 90vw, 38vw">
+          <source media="(max-width: 480px)" srcset="/assets/drevo-480.webp">
+          <img class="service-photo" src="/assets/drevo-880.webp" width="880" height="594" loading="lazy" decoding="async" fetchpriority="low" alt="Nařezané kusy dřeva připravené k dalšímu zpracování">
+        </picture>
       </div>
       <div class="work-list">
         <div><h3>Vyklízení pozemků</h3><p>Než začnu, projdeme spolu zarostlá místa. Označíme stromy, keře i&nbsp;původní záhony, které chcete zachovat. Odstraním nálety a&nbsp;uvolním přístup k&nbsp;domu i&nbsp;do zadní části zahrady.</p></div>

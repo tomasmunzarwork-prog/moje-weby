@@ -11,6 +11,10 @@ function closeMenu() {
   menuButton.setAttribute("aria-expanded", "false");
 }
 menuButton.hidden = false;
+// Při změně typu navigace zavřeme i rozbalené služby.
+const compactMenu = matchMedia("(max-width:990px), (max-width:61.875em)");
+if (compactMenu.addEventListener) compactMenu.addEventListener("change", closeMenu);
+else compactMenu.addListener(closeMenu);
 menuButton.addEventListener("click", () => {
   if (menuOpen()) return closeMenu();
   menuButton.setAttribute("aria-expanded", "true");

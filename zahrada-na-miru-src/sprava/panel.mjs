@@ -121,8 +121,12 @@ async function login(){
 function signedOut(){
   clearTimeout(authTimer);model=null;editor=null;dirty=false;
   if(modal.open)modal.close();
-  const garden=el('img');
-  garden.src='/assets/zahrada-869.avif';garden.alt='';
+  const garden=el('picture'),source=el('source'),image=el('img');
+  source.type='image/avif';
+  source.srcset='/assets/zahrada-540.avif 540w, /assets/zahrada-869.avif 869w';
+  source.sizes='(max-width: 680px) 90vw, 32rem';
+  garden.append(source,image);
+  image.src='/assets/zahrada.webp';image.alt='';
   const panel=el('div','',p('Jiří Kusý','kicker'),h(invite?'První přihlášení':'Správa webu'),
     p(invite?'Uložte si přístupový klíč. Pak se do správy webu dostanete stejným způsobem, jako když odemykáte telefon.':'Potvrďte přihlášení otiskem prstu, rozpoznáním obličeje nebo PINem svého zařízení.'),
     button(invite?'Vytvořit přístupový klíč':'Přihlásit se',login,'primary','key'),

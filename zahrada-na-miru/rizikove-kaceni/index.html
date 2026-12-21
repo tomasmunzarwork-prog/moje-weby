@@ -72,7 +72,12 @@
       <div>
         <p class="label">Co služba zahrnuje</p>
         <h2>Když na pokácení není dost místa</h2>
-        <picture class="secondary"><source media="(max-width: 480px)" srcset="/assets/koruna-480.avif"><img class="service-photo" src="/assets/koruna-880.avif" srcset="/assets/koruna-480.avif 480w, /assets/koruna-880.avif 880w" sizes="(max-width: 900px) 90vw, 38vw" width="880" height="594" loading="lazy" decoding="async" fetchpriority="low" alt="Pohled do vysoké koruny stromu, která přesahuje nad střechu domu"></picture>
+        <picture class="secondary">
+          <source type="image/avif" media="(max-width: 480px)" srcset="/assets/koruna-480.avif">
+          <source type="image/avif" srcset="/assets/koruna-480.avif 480w, /assets/koruna-880.avif 880w" sizes="(max-width: 900px) 90vw, 38vw">
+          <source media="(max-width: 480px)" srcset="/assets/koruna-480.webp">
+          <img class="service-photo" src="/assets/koruna-880.webp" width="880" height="594" loading="lazy" decoding="async" fetchpriority="low" alt="Pohled do vysoké koruny stromu, která přesahuje nad střechu domu">
+        </picture>
       </div>
       <div class="work-list">
         <div><h3>Obhlídka stromu a&nbsp;okolí</h3><p>Podívám se na stav kmene, sklon stromu a&nbsp;rozložení větví nad stavbami. Probereme, proč chcete strom odstranit a&nbsp;zda by ve vašem případě stačil řez.</p></div>
