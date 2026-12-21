@@ -126,6 +126,8 @@ textarea{resize:vertical;min-height:7rem}
 ::placeholder{color:#626d62}
 .hint,[role=status]{font-size:.93rem;color:#495c49}
 .hint{margin-bottom:1.25rem}
+.requested-date .hint{align-self:end;margin-bottom:1.1rem}
+input[type=date]{min-width:0;min-height:3rem}
 .attachments{margin-bottom:1rem}
 .attachments .hint{display:block;margin:.2rem 0}
 .attachments button{color:var(--green);min-height:44px}
@@ -146,6 +148,7 @@ footer .down{transform:rotate(180deg)}
   footer span{display:none}
   .split{gap:4vw}
   .pair{display:block}
+  .requested-date label{margin-bottom:.35rem}
   .hero::after{background:linear-gradient(90deg,#081f13e8,#0b2617b5 49%,#0928180a)}
 }
 @media(min-width:991px) and (min-width:61.875em){

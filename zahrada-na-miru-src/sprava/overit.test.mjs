@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {initial, validate, renderSite, Problem, photos} from './obsah.mjs';
 import {configured, sendNotification} from './posta.mjs';
 import {contact} from './spojeni.mjs';
+import {today,validDate,requestedDate,dateValue} from './termin.mjs';
 
 const read = file=>readFileSync(new URL('../../zahrada-na-miru/'+file,import.meta.url),'utf8');
 const home=read('index.html');
@@ -12,10 +13,25 @@ const base=initial(home);
 test('Obě stránky nabízejí přímou poptávku včetně fotek',()=>{
   for(const s of [home,read('kontakt/index.html')]){
     assert.match(s,/id="formular" method="post"/);
+    assert.match(s,/<input name="termin" type="date"[^>]*>/);
+    assert.doesNotMatch(s,/<input name="termin"[^>]*required/);
     assert.match(s,/type="file"[^>]+multiple/);
     assert.match(s,/Odeslat poptávku/);
     assert.doesNotMatch(s,/Připravit e-mail/);
   }
+});
+test('Termín se řídí českým dnem a musí být skutečným datem',()=>{
+  assert.equal(today(new Date('2026-12-31T23:10:00Z')),'2027-01-01');
+  assert.equal(today(new Date('2027-06-30T22:15:00Z')),'2027-07-01');
+  for(const date of ['2027-01-01','2028-02-29'])assert.ok(validDate(date,'2027-01-01'));
+  for(const date of ['2026-12-31','2027-02-29','2027-04-31','2027-13-01','01.01.2027','2027-01-01T10:00',null,{}]){
+    assert.equal(validDate(date,'2027-01-01'),false);
+  }
+  assert.equal(requestedDate('2028-02-29'),'29. 2. 2028');
+  assert.equal(requestedDate(null),'dohodou');
+  for(const entry of ['9.4.2027','09. 04. 2027','2027-04-09'])assert.equal(dateValue(entry),'2027-04-09');
+  assert.equal(dateValue(''),'');
+  assert.equal(validDate(dateValue('31. 4. 2027'),'2027-01-01'),false);
 });
 test('Kontaktem může být e-mail nebo telefon',()=>{
   assert.deepEqual(contact('00420 123 456 789'),{phone:'+420123456789'});
@@ -28,18 +44,21 @@ test('E-mail má pevného příjemce a soukromý odkaz. Bez nastavení zůstane 
   assert.ok(configured(env));
   const item={id:crypto.randomUUID(),sluzba:'Údržba',obec:'Obec',jmeno:'Test',spojeni:'a@example.org',popis:'Posekat.',pocet:2};
   const stub=t.mock.method(globalThis,'fetch',async()=>Response.json({id:'local'}));
-  assert.equal(await sendNotification(env,item,'https://example.org'),true);
+  assert.equal(await sendNotification(env,{...item,termin:'2027-04-09'},'https://example.org'),true);
   const [url,options]=stub.mock.calls[0].arguments;
   assert.equal(url,'https://api.resend.com/emails');
   const msg=JSON.parse(options.body);
   assert.deepEqual(msg.to,[base.email]);
   assert.equal(msg.reply_to,item.spojeni);
+  assert.ok(msg.text.includes('Požadovaný termín: 9. 4. 2027'));
   assert.ok(msg.text.includes('/admin/#poptavka='+item.id));
   assert.ok(!msg.attachments&&!msg.html);
   assert.equal(options.headers['Idempotency-Key'],'zahrada/'+item.id);
   stub.mock.mockImplementation(async()=>new Response(null,{status:503}));
   assert.equal(await sendNotification(env,{...item,spojeni:'123456789'},'https://example.org'),false);
-  assert.ok(!JSON.parse(stub.mock.calls[1].arguments[1].body).reply_to);
+  const second=JSON.parse(stub.mock.calls[1].arguments[1].body);
+  assert.ok(!second.reply_to);
+  assert.ok(second.text.includes('Požadovaný termín: dohodou'));
 });
 const render=d=>renderSite(home,base,validate(d,base));
 const page=(site,slug)=>site.html(site.pages.find(p=>p.slug===slug));

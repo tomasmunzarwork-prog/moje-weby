@@ -8,7 +8,17 @@ export async function initialize(db, base) {
     ready = (async()=>{
       const statements=schema.trim().split(';').map(s=>s.trim()).filter(Boolean).map(s=>db.prepare(s));
       statements.push(sql(db,'INSERT OR IGNORE INTO verze VALUES(1,?,?,?,?)',now(),'Původní web',JSON.stringify(base),'[]'));
-      await db.batch(statements);
+      // CREATE TABLE IF NOT EXISTS nedoplní sloupec do původní databáze.
+      const columns=db.prepare('PRAGMA table_info(poptavky)');
+      const hasDate=info=>info.results.some(column=>column.name==='termin');
+      const result=await db.batch([...statements,columns]);
+      if(!hasDate(result.at(-1))){
+        try{await db.prepare('ALTER TABLE poptavky ADD COLUMN termin TEXT').run()}
+        catch(error){
+          // Mezitím mohl stejnou změnu dokončit druhý Worker.
+          if(!hasDate(await columns.all()))throw error;
+        }
+      }
     })().catch(error=>{ready=null;throw error});
   }
   await ready;

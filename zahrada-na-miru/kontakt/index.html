@@ -85,6 +85,10 @@
             <label>Obec<input name="obec" autocomplete="address-level2" placeholder="Město nebo obec…" required maxlength="100"></label>
           </div>
           <label>Co potřebujete udělat?<textarea name="popis" rows="4" placeholder="Např. posekat 400 m² trávy…" required maxlength="1200"></textarea></label>
+          <div class="pair requested-date">
+            <label>Požadovaný termín<input name="termin" type="date" aria-describedby="napoveda-terminu"></label>
+            <p class="hint" id="napoveda-terminu">Výběr je nepovinný. Termín si spolu ještě potvrdíme.</p>
+          </div>
           <div class="pair">
             <label>Vaše jméno<input name="jmeno" autocomplete="name" required maxlength="80" placeholder="Jméno a příjmení"></label>
             <label>Telefon nebo e-mail<input name="spojeni" required maxlength="160" placeholder="Kam se vám ozvu?" autocapitalize="off" spellcheck="false"></label>

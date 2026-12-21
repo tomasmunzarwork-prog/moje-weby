@@ -2,11 +2,12 @@ import {sql,hash,now} from './pristup.mjs';
 import {check,Problem} from './obsah.mjs';
 import {checkPhoto,latest} from './uloziste.mjs';
 import {contact} from './spojeni.mjs';
+import {validDate} from './termin.mjs';
 import {configured,sendNotification} from './posta.mjs';
 
 const validId=id=>typeof id==='string' && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id);
 const extra={vice:'Více služeb',jaro:'Jarní péče',leto:'Letní péče',podzim:'Podzimní péče',zima:'Zimní péče'};
-const fields='id,cas,sluzba,obec,jmeno,spojeni,popis,pocet,vyrizeno,email,pokus';
+const fields='id,cas,sluzba,obec,termin,jmeno,spojeni,popis,pocet,vyrizeno,email,pokus';
 const cutoff=()=>now()-90*86400;
 let cleaned=0;
 export async function cleanup(db){
@@ -50,6 +51,9 @@ export async function receive(req,env,ctx,site,body){
   const id=data.get('id'),spojeni=get('spojeni',160);
   check(validId(id)&&!data.get('web'),'Ověřte údaje a zkuste to znovu.');
   check(contact(spojeni),'Zkontrolujte telefon nebo e-mail.');
+  const dates=data.getAll('termin');
+  const termin=dates[0]||null;
+  check(dates.length<=1&&(!termin||validDate(termin)),'Vyberte dnešní nebo pozdější datum, nebo termín nechte prázdný.');
   const key=get('sluzba',70),jmeno=get('jmeno',80),obec=get('obec',100),popis=get('popis',1250);
   const sluzba=Object.hasOwn(extra,key)?extra[key]:JSON.parse((await latest(db)).obsah).services.find(v=>v.id===key)?.name;
   check(sluzba,'Vyberte službu z nabídky.');
@@ -64,9 +68,9 @@ export async function receive(req,env,ctx,site,body){
   }
   await cleanup(db);
   const saved=await sql(db,
-    'INSERT OR IGNORE INTO poptavky(id,cas,sluzba,obec,jmeno,spojeni,popis,pocet,foto0,foto1,foto2,velikost) '+
-    'SELECT ?,?,?,?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM poptavky)<1500 AND (SELECT COALESCE(SUM(velikost),0) FROM poptavky)+?<=85000000 AND (SELECT COUNT(*) FROM poptavky WHERE cas>?)<60',
-    id,now(),sluzba,obec,jmeno,spojeni,popis,photos.length,...blobs,size,size,now()-3600).run();
+    'INSERT OR IGNORE INTO poptavky(id,cas,sluzba,obec,termin,jmeno,spojeni,popis,pocet,foto0,foto1,foto2,velikost) '+
+    'SELECT ?,?,?,?,?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM poptavky)<1500 AND (SELECT COALESCE(SUM(velikost),0) FROM poptavky)+?<=85000000 AND (SELECT COUNT(*) FROM poptavky WHERE cas>?)<60',
+    id,now(),sluzba,obec,termin,jmeno,spojeni,popis,photos.length,...blobs,size,size,now()-3600).run();
   if(saved.meta.changes!==1){
     check(await sql(db,'SELECT 1 FROM poptavky WHERE id=?',id).first(),'Formulář je teď plný. Zavolejte mi prosím nebo napište e-mail.',503);
     return;
@@ -82,7 +86,7 @@ export async function inbox(env,{action,id,page=0},site){
   await cleanup(db);
   if(action==='list'){
     check(Number.isSafeInteger(page)&&page>=0&&page<100);
-    const rows=await sql(db,'SELECT id,jmeno,obec,sluzba,cas,pocet,vyrizeno,email FROM poptavky WHERE cas>? ORDER BY vyrizeno,cas DESC,id LIMIT 21 OFFSET ?',cutoff(),20*page).all();
+    const rows=await sql(db,'SELECT id,jmeno,obec,sluzba,termin,cas,pocet,vyrizeno,email FROM poptavky WHERE cas>? ORDER BY vyrizeno,cas DESC,id LIMIT 21 OFFSET ?',cutoff(),20*page).all();
     return {...await summary(env),items:rows.results.slice(0,20),more:rows.results.length>20};
   }
   check(validId(id));

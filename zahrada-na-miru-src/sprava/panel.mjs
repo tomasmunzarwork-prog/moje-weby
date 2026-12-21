@@ -1,6 +1,7 @@
 import {startAuthentication, startRegistration} from '@simplewebauthn/browser';
 import {shrink as scalePhoto} from './fotka.mjs';
 import {contact} from './spojeni.mjs';
+import {requestedDate} from './termin.mjs';
 const app=document.querySelector('#app');
 const header=document.querySelector('header');
 const leave=document.querySelector('#leave');
@@ -176,7 +177,8 @@ async function inbox(page=0){
     fine('Nevyřízené jsou nahoře. Zprávy a fotky jsou přístupné 90 dní.'),
     data.items.length?el('div','links',...data.items.map(item=>row(
       item.jmeno+' · '+item.obec,
-      (item.vyrizeno?'Vyřízeno':'K vyřízení')+' · '+item.sluzba+' · '+when(item.cas)+(item.email==='chyba'?' · E-mail se neodeslal':''),
+      (item.vyrizeno?'Vyřízeno':'K vyřízení')+' · '+item.sluzba+' · Termín\u00a0'+requestedDate(item.termin).replaceAll(' ','\u00a0')+
+        ' · Přijato\u00a0'+when(item.cas)+(item.email==='chyba'?' · E-mail se neodeslal':''),
       item.pocet?'photo':'mail',()=>detail(item.id,page)))):el('div','empty',p('Zatím tu nejsou žádné poptávky.')),
     page?button('Novější',()=>inbox(page-1),'quiet'):null,
     data.more?button('Starší',()=>inbox(page+1),'quiet'):null);
@@ -199,7 +201,9 @@ async function detail(id,page=0,action='show'){
   const note=sent?'E-mail převzala odesílací služba.':!item.ready?'Odesílání na e-mail zatím není nastavené.':sending?'E-mail se odesílá.':item.email==='ceka'?'Uloženo v administraci.':'E-mail se nepodařilo odeslat.';
   screen('editing inquiry',back(()=>inbox(page),'Poptávky'),heading(item.jmeno),el('div','stack',
     p(when(item.cas)+' · '+(item.vyrizeno?'Vyřízeno':'K vyřízení'),'kicker'),
-    el('h2','',item.sluzba+' · '+item.obec),p(item.popis,'description'),p(item.spojeni),
+    el('h2','',item.sluzba+' · '+item.obec),
+    el('strong','','Požadovaný termín: '+requestedDate(item.termin)),
+    p(item.popis,'description'),p(item.spojeni),
     el('div','actions',reply,done),
     ...Array.from({length:item.pocet},(_,i)=>{
       const img=el('img');img.alt='Fotografie zahrady '+(i+1);img.src='/admin/api/priloha/'+id+'/'+i;

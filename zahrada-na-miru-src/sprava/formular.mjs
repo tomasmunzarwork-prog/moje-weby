@@ -1,13 +1,29 @@
 import {shrink} from './fotka.mjs';
 import {contact} from './spojeni.mjs';
+import {today,dateValue,validDate} from './termin.mjs';
 const form=document.querySelector('#formular');
-const {sluzba,obec,popis,jmeno,spojeni}=form.elements;
+const {sluzba,obec,popis,termin,jmeno,spojeni}=form.elements;
 const file=form.querySelector('#fotky'),add=form.querySelector('#priloz'),list=form.querySelector('#snimky');
 const submit=form.querySelector('[type=submit]'), feedback=form.querySelector('[role=status]');
 const photos=[];
 const lite=document.documentElement.classList.contains('lite');
 let busy=false,id=null;
 const defaultHint=popis.placeholder;
+function checkDate(){
+  const value=dateValue(termin.value);
+  termin.setCustomValidity(!value||validDate(value,termin.min)?'':
+    'Zadejte platné datum od dneška ve tvaru den. měsíc. rok, nebo pole nechte prázdné.');
+}
+if(termin){
+  const updateMin=()=>{termin.min=today()};
+  updateMin();
+  termin.addEventListener('focus',updateMin);
+  if(termin.type!=='date'){
+    termin.placeholder='DD. MM. RRRR';
+    termin.maxLength=14;
+    termin.addEventListener('input',checkDate);
+  }
+}
 form.hidden=false;
 function invalidateDraft(){
   id=null;
@@ -71,12 +87,18 @@ for(const field of [obec,popis,jmeno,spojeni])field.oninput=()=>field.setCustomV
 form.onsubmit=async event=>{
   event.preventDefault();
   if(busy)return;
+  if(termin?.value){
+    termin.min=today();
+    if(termin.type!=='date')checkDate();
+    if(!termin.reportValidity())return;
+  }
   for(const field of [obec,popis,jmeno,spojeni]){
     field.setCustomValidity(!field.value.trim()?'Vyplňte prosím toto pole.':
       field===spojeni&&!contact(field.value)?'Zadejte platný telefon nebo e-mail.':'');
     if(!field.reportValidity())return;
   }
   const data=new FormData(form);
+  if(termin && termin.type!=='date')data.set('termin',dateValue(termin.value));
   id??=crypto.randomUUID();data.set('id',id);
   for(const photo of photos)data.append('foto',photo.blob,'zahrada.jpg');
   lock(true);status('Odesílám poptávku…');

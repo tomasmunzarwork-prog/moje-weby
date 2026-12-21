@@ -1,4 +1,5 @@
 import {contact} from './spojeni.mjs';
+import {requestedDate} from './termin.mjs';
 
 // Adresát je pevný. Veřejný formulář ani editace kontaktů ho nemohou přesměrovat.
 const to='jirka.kusy@centrum.cz';
@@ -7,7 +8,8 @@ export async function sendNotification(env,item,site){
   const reply=contact(item.spojeni);
   const text=[
     'Nová poptávka z webu Vše kolem zahrady','',
-    'Služba: '+item.sluzba,'Obec: '+item.obec,'Jméno: '+item.jmeno,
+    'Služba: '+item.sluzba,'Obec: '+item.obec,
+    'Požadovaný termín: '+requestedDate(item.termin),'Jméno: '+item.jmeno,
     'Kontakt: '+item.spojeni,'',item.popis,'',
     'Počet fotek: '+item.pocet,
     'Poptávku a přiložené fotky otevřete po přihlášení do administrace.',
