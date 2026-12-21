@@ -104,8 +104,7 @@ function head(page) {
   <meta property="og:image:alt" content="${esc(alt)}">
   <script type="application/ld+json">${schema(page, url, image)}</script>`}
   <link rel="icon" href="/assets/list.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/serif.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="/assets/serif-i.woff" as="font" type="font/woff" crossorigin>
+  <script id="pripojeni">(()=>{const c=navigator.connection;if(c?.saveData||['slow-2g','2g','3g'].includes(c?.effectiveType)||matchMedia('(prefers-reduced-data: reduce)').matches)document.documentElement.classList.add('lite')})()</script>
   <link rel="stylesheet" href="/style.css">
   <script src="/menu.js" defer></script>
   ${page === inquiry || page === homePage ? '<script src="/kontakt.js" defer></script>' : ''}
@@ -137,7 +136,9 @@ function servicePage(item) {
   return `<main id="obsah">
     <section class="hero subhero" aria-labelledby="uvod">
       ${item.cover ? `<picture><img class="scene" src="${photoURL(item.cover)}" width="1280" height="800" fetchpriority="high" alt="${esc(item.name)}"></picture>` : `<picture>
-        <source type="image/avif" srcset="/assets/${hero}-640.avif 640w, /assets/${hero}-800.avif 800w, /assets/${hero}-1280.avif 1280w" sizes="(max-width: 700px) 100vw, 62vw">
+        <source media="(max-width: 480px)" type="image/avif" srcset="/assets/${hero}-640.avif">
+        <source media="(max-width: 800px)" type="image/avif" srcset="/assets/${hero}-800.avif">
+        <source type="image/avif" srcset="/assets/${hero}-640.avif 640w, /assets/${hero}-800.avif 800w, /assets/${hero}-1280.avif 1280w" sizes="62vw">
         <img class="scene" src="/assets/${hero}-640.webp" width="640" height="512" fetchpriority="high" alt="${esc(heroAlt)}">
       </picture>`}
       <div class="wrap">
@@ -151,7 +152,7 @@ function servicePage(item) {
       <div>
         <p class="label">Co služba zahrnuje</p>
         <h2>${text(item.scope)}</h2>
-        ${item.illustration ? `<img class="service-photo" src="${photoURL(item.illustration)}" width="880" height="594" loading="lazy" alt="${esc(item.scope)}">` : `<img class="service-photo" src="/assets/${photo}-880.avif" srcset="/assets/${photo}-480.avif 480w, /assets/${photo}-880.avif 880w" sizes="(max-width: 900px) 90vw, 38vw" width="880" height="594" loading="lazy" alt="${esc(photoAlt)}">`}
+        ${item.illustration ? `<img class="service-photo" src="${photoURL(item.illustration)}" width="880" height="594" loading="lazy" alt="${esc(item.scope)}">` : `<picture class="secondary"><source media="(max-width: 480px)" srcset="/assets/${photo}-480.avif"><img class="service-photo" src="/assets/${photo}-880.avif" srcset="/assets/${photo}-480.avif 480w, /assets/${photo}-880.avif 880w" sizes="(max-width: 900px) 90vw, 38vw" width="880" height="594" loading="lazy" decoding="async" fetchpriority="low" alt="${esc(photoAlt)}"></picture>`}
       </div>
       <div class="work-list">
         ${item.tasks.map(([title, copy]) => `<div><h3>${text(title)}</h3><p>${text(copy)}</p></div>`).join('\n        ')}
@@ -235,7 +236,7 @@ function referencePage() {
       <p class="overview">Na těchto ilustračních snímcích vám ukážu, co na své zahradě vyfotit. Fotky pak můžete přiložit přímo k poptávce.</p>
       <div class="examples">
         ${guide.map(([src,alt,label,copy], i) => `<div>
-          ${photoLink('/assets/' + src + '-880.avif', alt, 'Zvětšit', '/assets/' + src + '-480.avif', !!zakazky.length, i === 0)}
+          ${photoLink('/assets/' + src + '-880.avif', alt, 'Zvětšit', '/assets/' + src + '-480.avif', !!zakazky.length || i > 0, i === 0)}
           <h3>${text(label)}</h3><p>${text(copy)}</p>
         </div>`).join('\n        ')}
       </div>

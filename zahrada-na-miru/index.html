@@ -18,8 +18,7 @@
   <meta property="og:image:alt" content="Zahradní cesta a kvetoucí záhony u rodinného domu">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HomeAndConstructionBusiness","@id":"https://zahrada-na-miru.pages.dev/#zahradnik","name":"Jiří Kusý – Vše kolem zahrady","url":"https://zahrada-na-miru.pages.dev/","telephone":"+420732612365","email":"jirka.kusy@centrum.cz","areaServed":[{"@type":"Place","name":"Východní Čechy"},{"@type":"Place","name":"Střední Čechy"}],"image":"https://zahrada-na-miru.pages.dev/assets/uvod.webp"},{"@type":"WebSite","@id":"https://zahrada-na-miru.pages.dev/#web","name":"Vše kolem zahrady","url":"https://zahrada-na-miru.pages.dev/","inLanguage":"cs","publisher":{"@id":"https://zahrada-na-miru.pages.dev/#zahradnik"}},{"@type":"WebPage","@id":"https://zahrada-na-miru.pages.dev/#stranka","url":"https://zahrada-na-miru.pages.dev/","name":"Realizace a údržba zahrad | Jiří Kusý","description":"Od roku 2018 zakládám a udržuji soukromé zahrady i firemní areály ve východních a středních Čechách. Zajišťuji také rizikové kácení a prořez stromů.","inLanguage":"cs","isPartOf":{"@id":"https://zahrada-na-miru.pages.dev/#web"},"about":{"@id":"https://zahrada-na-miru.pages.dev/#zahradnik"},"image":"https://zahrada-na-miru.pages.dev/assets/uvod.webp"}]}</script>
   <link rel="icon" href="/assets/list.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/serif.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="/assets/serif-i.woff" as="font" type="font/woff" crossorigin>
+  <script id="pripojeni">(()=>{const c=navigator.connection;if(c?.saveData||['slow-2g','2g','3g'].includes(c?.effectiveType)||matchMedia('(prefers-reduced-data: reduce)').matches)document.documentElement.classList.add('lite')})()</script>
   <link rel="stylesheet" href="/style.css">
   <script src="/menu.js" defer></script>
   <script src="/kontakt.js" defer></script>
@@ -77,8 +76,9 @@
           <p class="overview">Zajišťuji zakládání a&nbsp;obnovu zahrad, výsadbu stromů a&nbsp;keřů, zakládání trávníků, sekání trávy, vertikutaci a&nbsp;pravidelnou sezónní údržbu zeleně.<br><br>Specializuji se také na rizikové kácení stromů, prořez dřevin, štěpkování větví a&nbsp;odvoz zeleného odpadu. Nabízím výstavbu drátěných plotů na klíč, pokládku zámkové dlažby a&nbsp;úpravy zanedbaných pozemků.</p>
         </div>
         <picture class="garden">
+          <source media="(max-width: 540px)" type="image/avif" srcset="/assets/zahrada-540.avif">
           <source type="image/avif" srcset="/assets/zahrada-540.avif 540w, /assets/zahrada-869.avif 869w" sizes="(max-width: 900px) 90vw, 38vw">
-          <img src="/assets/zahrada.webp" width="869" height="599" loading="lazy" alt="Trávník mezi kvetoucími záhony a kamennou cestičkou">
+          <img src="/assets/zahrada.webp" width="869" height="599" loading="lazy" decoding="async" fetchpriority="low" alt="Trávník mezi kvetoucími záhony a kamennou cestičkou">
         </picture>
       </div>
       <div class="list">

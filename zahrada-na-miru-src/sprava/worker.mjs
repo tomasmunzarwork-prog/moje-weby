@@ -7,7 +7,7 @@ import {initialize, dashboard, latest, snapshot, storePhoto, getPhoto, prepareCo
 
 const base=initial(home);
 const site=__LOCAL__?'http://localhost:8791':origin;
-const pagePolicy="default-src 'self'; img-src 'self' blob:; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'";
+const pagePolicy=`default-src 'self'; script-src 'self' 'sha256-${__BOOT_HASH__}'; img-src 'self' blob:; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'`;
 const policy = [
   "default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self' blob:",
   "font-src 'self'", "connect-src 'self'", "frame-src 'self'", "base-uri 'none'",

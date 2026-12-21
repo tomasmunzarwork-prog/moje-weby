@@ -14,6 +14,9 @@
   --bar-height:clamp(5rem,6.1vw,6.2rem);
 }
 *{box-sizing:border-box}
+.lite{--serif:Georgia,serif}
+.lite :is(body,.seasons small,.faq summary,address a,input,textarea,select,.quote-info h2.label){font-family:Arial,sans-serif}
+.secondary{display:contents}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-height) + 1rem)}
 body{margin:0;background:var(--paper);color:var(--green);font:1.04rem/1.6 Zahrada,Arial,sans-serif}
@@ -321,10 +324,16 @@ html:has(dialog[open]){overflow:hidden}
   .subhero .bright,.invitation .bright{font-size:.95rem;gap:.7rem;padding-inline:1.1rem}
 }
 @media(prefers-reduced-motion:no-preference){
-  .hero .wrap,details[open]>:not(summary){animation:appear .38s ease-out}
-  @keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+  html:not(.lite) .hero .wrap{animation:appear .4s ease-out}
+  html:not(.lite) :is(.ref-intro,.contact h1,details[open]>:not(summary),dialog[open] .viewer,#snimky img){animation:appear .25s ease-out}
+  .btn,.call{transition:transform .18s ease-out,background-color .2s,color .2s}
+  .btn:active,.call:active{transform:scale(.98)}
+  @media(hover:hover) and (pointer:fine){
+    .btn:hover,.call:hover{transform:translateY(-2px)}
+  }
+  @keyframes appear{from{opacity:.68;transform:translateY(7px)}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *{transition:none!important}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }

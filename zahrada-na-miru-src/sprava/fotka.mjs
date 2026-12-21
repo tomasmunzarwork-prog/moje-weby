@@ -7,12 +7,13 @@ export async function shrink(file,issue,limit=540000){
     try{await img.decode()}catch{throw issue('Tuto fotku telefon nepřečetl. Zkuste ji uložit jako JPG.')}
     if(img.naturalWidth*img.naturalHeight>65000000)throw issue('Fotka je příliš velká. Vyberte prosím menší.');
     const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});
-    for(const edge of [1520,1200,900,720]){
+    const light=limit<=140000;
+    for(const edge of light?[1000,800,640,480]:[1520,1200,900,720]){
       const scale=Math.min(1,edge/Math.max(img.naturalWidth,img.naturalHeight));
       canvas.width=Math.round(img.naturalWidth*scale);canvas.height=Math.round(img.naturalHeight*scale);
       if(canvas.width<24 || canvas.height<24)throw issue('Fotka je příliš malá. Vyberte jinou.');
       ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
-      const photo=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.84));
+      const photo=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',light?.74:.84));
       if(photo&&photo.size<=limit)return cleanJPEG(new Uint8Array(await photo.arrayBuffer()));
     }
     throw issue('Zkuste prosím menší fotografii.');

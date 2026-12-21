@@ -18,8 +18,7 @@
   <meta property="og:image:alt" content="Sázení kvetoucích rostlin do připravené zeminy zahradní lopatkou">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HomeAndConstructionBusiness","@id":"https://zahrada-na-miru.pages.dev/#zahradnik","name":"Jiří Kusý – Vše kolem zahrady","url":"https://zahrada-na-miru.pages.dev/","telephone":"+420732612365","email":"jirka.kusy@centrum.cz","areaServed":[{"@type":"Place","name":"Východní Čechy"},{"@type":"Place","name":"Střední Čechy"}],"image":"https://zahrada-na-miru.pages.dev/assets/uvod.webp"},{"@type":"WebSite","@id":"https://zahrada-na-miru.pages.dev/#web","name":"Vše kolem zahrady","url":"https://zahrada-na-miru.pages.dev/","inLanguage":"cs","publisher":{"@id":"https://zahrada-na-miru.pages.dev/#zahradnik"}},{"@type":"Service","@id":"https://zahrada-na-miru.pages.dev/realizace-zahrad/#sluzba","url":"https://zahrada-na-miru.pages.dev/realizace-zahrad/","name":"Realizace zahrad","serviceType":"Realizace zahrad","description":"Navrhnu a založím zahradu u domu nebo firmy. Připravím terén, založím trávník, vysadím stromy a obnovím i starší zahradu. Kalkulace zdarma.","areaServed":[{"@type":"Place","name":"Východní Čechy"},{"@type":"Place","name":"Střední Čechy"}],"provider":{"@id":"https://zahrada-na-miru.pages.dev/#zahradnik"},"image":"https://zahrada-na-miru.pages.dev/assets/vysadba-640.webp"},{"@type":"BreadcrumbList","@id":"https://zahrada-na-miru.pages.dev/realizace-zahrad/#cesta","itemListElement":[{"@type":"ListItem","position":1,"name":"Domů","item":"https://zahrada-na-miru.pages.dev/"},{"@type":"ListItem","position":2,"name":"Služby","item":"https://zahrada-na-miru.pages.dev/#sluzby"},{"@type":"ListItem","position":3,"name":"Realizace zahrad","item":"https://zahrada-na-miru.pages.dev/realizace-zahrad/"}]},{"@type":"WebPage","@id":"https://zahrada-na-miru.pages.dev/realizace-zahrad/#stranka","url":"https://zahrada-na-miru.pages.dev/realizace-zahrad/","name":"Realizace zahrad na klíč a obnova zahrady | Jiří Kusý","description":"Navrhnu a založím zahradu u domu nebo firmy. Připravím terén, založím trávník, vysadím stromy a obnovím i starší zahradu. Kalkulace zdarma.","inLanguage":"cs","isPartOf":{"@id":"https://zahrada-na-miru.pages.dev/#web"},"about":{"@id":"https://zahrada-na-miru.pages.dev/#zahradnik"},"image":"https://zahrada-na-miru.pages.dev/assets/vysadba-640.webp","mainEntity":{"@id":"https://zahrada-na-miru.pages.dev/realizace-zahrad/#sluzba"},"breadcrumb":{"@id":"https://zahrada-na-miru.pages.dev/realizace-zahrad/#cesta"}}]}</script>
   <link rel="icon" href="/assets/list.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/serif.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="/assets/serif-i.woff" as="font" type="font/woff" crossorigin>
+  <script id="pripojeni">(()=>{const c=navigator.connection;if(c?.saveData||['slow-2g','2g','3g'].includes(c?.effectiveType)||matchMedia('(prefers-reduced-data: reduce)').matches)document.documentElement.classList.add('lite')})()</script>
   <link rel="stylesheet" href="/style.css">
   <script src="/menu.js" defer></script>
 </head>
@@ -53,7 +52,9 @@
   <main id="obsah">
     <section class="hero subhero" aria-labelledby="uvod">
       <picture>
-        <source type="image/avif" srcset="/assets/vysadba-640.avif 640w, /assets/vysadba-800.avif 800w, /assets/vysadba-1280.avif 1280w" sizes="(max-width: 700px) 100vw, 62vw">
+        <source media="(max-width: 480px)" type="image/avif" srcset="/assets/vysadba-640.avif">
+        <source media="(max-width: 800px)" type="image/avif" srcset="/assets/vysadba-800.avif">
+        <source type="image/avif" srcset="/assets/vysadba-640.avif 640w, /assets/vysadba-800.avif 800w, /assets/vysadba-1280.avif 1280w" sizes="62vw">
         <img class="scene" src="/assets/vysadba-640.webp" width="640" height="512" fetchpriority="high" alt="Sázení kvetoucích rostlin do připravené zeminy zahradní lopatkou">
       </picture>
       <div class="wrap">
@@ -71,7 +72,7 @@
       <div>
         <p class="label">Co služba zahrnuje</p>
         <h2>Od holé půdy po první sečení</h2>
-        <img class="service-photo" src="/assets/zahony-880.avif" srcset="/assets/zahony-480.avif 480w, /assets/zahony-880.avif 880w" sizes="(max-width: 900px) 90vw, 38vw" width="880" height="594" loading="lazy" alt="Kamenné šlapáky mezi trvalkovými záhony vedou k posezení pod stromem">
+        <picture class="secondary"><source media="(max-width: 480px)" srcset="/assets/zahony-480.avif"><img class="service-photo" src="/assets/zahony-880.avif" srcset="/assets/zahony-480.avif 480w, /assets/zahony-880.avif 880w" sizes="(max-width: 900px) 90vw, 38vw" width="880" height="594" loading="lazy" decoding="async" fetchpriority="low" alt="Kamenné šlapáky mezi trvalkovými záhony vedou k posezení pod stromem"></picture>
       </div>
       <div class="work-list">
         <div><h3>Zahrady na klíč</h3><p>Na místě si projdeme, kudy chodíte od domu, kde chcete sedět a&nbsp;kolik místa má zůstat dětem nebo psovi. Podle toho rozvrhnu trávník, záhony i&nbsp;výsadbu, která časem vytvoří stín.</p></div>

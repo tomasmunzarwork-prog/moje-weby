@@ -18,8 +18,7 @@
   <meta property="og:image:alt" content="Usazování jednotlivých dlažebních kostek do připraveného lože">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HomeAndConstructionBusiness","@id":"https://zahrada-na-miru.pages.dev/#zahradnik","name":"Jiří Kusý – Vše kolem zahrady","url":"https://zahrada-na-miru.pages.dev/","telephone":"+420732612365","email":"jirka.kusy@centrum.cz","areaServed":[{"@type":"Place","name":"Východní Čechy"},{"@type":"Place","name":"Střední Čechy"}],"image":"https://zahrada-na-miru.pages.dev/assets/uvod.webp"},{"@type":"WebSite","@id":"https://zahrada-na-miru.pages.dev/#web","name":"Vše kolem zahrady","url":"https://zahrada-na-miru.pages.dev/","inLanguage":"cs","publisher":{"@id":"https://zahrada-na-miru.pages.dev/#zahradnik"}},{"@type":"Service","@id":"https://zahrada-na-miru.pages.dev/dalsi-prace/#sluzba","url":"https://zahrada-na-miru.pages.dev/dalsi-prace/","name":"Další práce kolem domu","serviceType":"Další práce kolem domu","description":"Vyklidím zarostlý pozemek, zpracuji větve na štěpku, položím zámkovou dlažbu nebo postavím drátěný plot. Rozsah prací si domluvíme při obhlídce.","areaServed":[{"@type":"Place","name":"Východní Čechy"},{"@type":"Place","name":"Střední Čechy"}],"provider":{"@id":"https://zahrada-na-miru.pages.dev/#zahradnik"},"image":"https://zahrada-na-miru.pages.dev/assets/dlazba-640.webp"},{"@type":"BreadcrumbList","@id":"https://zahrada-na-miru.pages.dev/dalsi-prace/#cesta","itemListElement":[{"@type":"ListItem","position":1,"name":"Domů","item":"https://zahrada-na-miru.pages.dev/"},{"@type":"ListItem","position":2,"name":"Služby","item":"https://zahrada-na-miru.pages.dev/#sluzby"},{"@type":"ListItem","position":3,"name":"Další práce kolem domu","item":"https://zahrada-na-miru.pages.dev/dalsi-prace/"}]},{"@type":"WebPage","@id":"https://zahrada-na-miru.pages.dev/dalsi-prace/#stranka","url":"https://zahrada-na-miru.pages.dev/dalsi-prace/","name":"Vyklízení pozemků, dlažba a ploty | Jiří Kusý","description":"Vyklidím zarostlý pozemek, zpracuji větve na štěpku, položím zámkovou dlažbu nebo postavím drátěný plot. Rozsah prací si domluvíme při obhlídce.","inLanguage":"cs","isPartOf":{"@id":"https://zahrada-na-miru.pages.dev/#web"},"about":{"@id":"https://zahrada-na-miru.pages.dev/#zahradnik"},"image":"https://zahrada-na-miru.pages.dev/assets/dlazba-640.webp","mainEntity":{"@id":"https://zahrada-na-miru.pages.dev/dalsi-prace/#sluzba"},"breadcrumb":{"@id":"https://zahrada-na-miru.pages.dev/dalsi-prace/#cesta"}}]}</script>
   <link rel="icon" href="/assets/list.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/serif.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="/assets/serif-i.woff" as="font" type="font/woff" crossorigin>
+  <script id="pripojeni">(()=>{const c=navigator.connection;if(c?.saveData||['slow-2g','2g','3g'].includes(c?.effectiveType)||matchMedia('(prefers-reduced-data: reduce)').matches)document.documentElement.classList.add('lite')})()</script>
   <link rel="stylesheet" href="/style.css">
   <script src="/menu.js" defer></script>
 </head>
@@ -53,7 +52,9 @@
   <main id="obsah">
     <section class="hero subhero" aria-labelledby="uvod">
       <picture>
-        <source type="image/avif" srcset="/assets/dlazba-640.avif 640w, /assets/dlazba-800.avif 800w, /assets/dlazba-1280.avif 1280w" sizes="(max-width: 700px) 100vw, 62vw">
+        <source media="(max-width: 480px)" type="image/avif" srcset="/assets/dlazba-640.avif">
+        <source media="(max-width: 800px)" type="image/avif" srcset="/assets/dlazba-800.avif">
+        <source type="image/avif" srcset="/assets/dlazba-640.avif 640w, /assets/dlazba-800.avif 800w, /assets/dlazba-1280.avif 1280w" sizes="62vw">
         <img class="scene" src="/assets/dlazba-640.webp" width="640" height="512" fetchpriority="high" alt="Usazování jednotlivých dlažebních kostek do připraveného lože">
       </picture>
       <div class="wrap">
@@ -71,7 +72,7 @@
       <div>
         <p class="label">Co služba zahrnuje</p>
         <h2>Od vyklizení pozemku po novou cestu</h2>
-        <img class="service-photo" src="/assets/drevo-880.avif" srcset="/assets/drevo-480.avif 480w, /assets/drevo-880.avif 880w" sizes="(max-width: 900px) 90vw, 38vw" width="880" height="594" loading="lazy" alt="Nařezané kusy dřeva připravené k dalšímu zpracování">
+        <picture class="secondary"><source media="(max-width: 480px)" srcset="/assets/drevo-480.avif"><img class="service-photo" src="/assets/drevo-880.avif" srcset="/assets/drevo-480.avif 480w, /assets/drevo-880.avif 880w" sizes="(max-width: 900px) 90vw, 38vw" width="880" height="594" loading="lazy" decoding="async" fetchpriority="low" alt="Nařezané kusy dřeva připravené k dalšímu zpracování"></picture>
       </div>
       <div class="work-list">
         <div><h3>Vyklízení pozemků</h3><p>Než začnu, projdeme spolu zarostlá místa. Označíme stromy, keře i&nbsp;původní záhony, které chcete zachovat. Odstraním nálety a&nbsp;uvolním přístup k&nbsp;domu i&nbsp;do zadní části zahrady.</p></div>

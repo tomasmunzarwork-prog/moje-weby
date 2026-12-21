@@ -5,6 +5,7 @@ const {sluzba,obec,popis,jmeno,spojeni}=form.elements;
 const file=form.querySelector('#fotky'),add=form.querySelector('#priloz'),list=form.querySelector('#snimky');
 const submit=form.querySelector('[type=submit]'), feedback=form.querySelector('[role=status]');
 const photos=[];
+const lite=document.documentElement.classList.contains('lite');
 let busy=false,id=null;
 const defaultHint=popis.placeholder;
 form.hidden=false;
@@ -59,7 +60,7 @@ file.onchange=async()=>{
   try{
     for(const f of files){
       status('Zmenšuji fotky…');
-      const blob=await shrink(f,msg=>({msg}),340000);
+      const blob=await shrink(f,msg=>({msg}),lite?140000:280000);
       photos.push({blob,url:URL.createObjectURL(blob)});
     }
     status('Fotky jsou připravené k odeslání.');
@@ -79,7 +80,7 @@ form.onsubmit=async event=>{
   id??=crypto.randomUUID();data.set('id',id);
   for(const photo of photos)data.append('foto',photo.blob,'zahrada.jpg');
   lock(true);status('Odesílám poptávku…');
-  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000);
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),photos.length?120000:45000);
   try{
     const response=await fetch('/api/poptavka',{method:'POST',headers:{'X-Zahrada':'1'},body:data,
       credentials:'omit',signal:controller.signal,redirect:'error'});

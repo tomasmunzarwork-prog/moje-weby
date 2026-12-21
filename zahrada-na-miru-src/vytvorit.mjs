@@ -24,4 +24,6 @@ Sitemap: ${origin}/sitemap.xml
 `);
 writeFileSync(join(root, '_headers'), `${nahled}/*
   X-Robots-Tag: noindex, follow
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 `);

@@ -49,3 +49,21 @@ if (seasons.length === 4) {
   current.open = true;
 }
 expandService();
+
+// Obsah zůstává čitelný i bez skriptů. Každý prvek se animuje nejvýše jednou.
+const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+if (motion.matches && !document.documentElement.classList.contains("lite") &&
+    "IntersectionObserver" in window && Element.prototype.animate) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting, boundingClientRect} of entries) {
+      if (!isIntersecting) continue;
+      reveal.unobserve(target);
+      if (motion.matches && boundingClientRect.top > 0) {
+        target.animate([{opacity:.7,transform:"translateY(8px)"},{opacity:1,transform:"none"}],
+          {duration:360,easing:"ease-out"});
+      }
+    }
+  });
+  document.querySelectorAll("main section h2, .garden img, .service-photo, .job h2, .examples h3")
+    .forEach(node => reveal.observe(node));
+}
