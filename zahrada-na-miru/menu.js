@@ -41,4 +41,11 @@ function expandService() {
   if (panel?.matches("main details")) panel.open = true;
 }
 window.addEventListener("hashchange", expandService);
+const seasons = [...document.querySelectorAll('details[name="sezony"]')];
+if (seasons.length === 4) {
+  const month = Number(new Intl.DateTimeFormat("en", {month:"numeric",timeZone:"Europe/Prague"}).format(new Date()));
+  const current = seasons[(Math.floor(month / 3) + 3) % 4];
+  current.querySelector("small").append(" · Právě teď");
+  current.open = true;
+}
 expandService();

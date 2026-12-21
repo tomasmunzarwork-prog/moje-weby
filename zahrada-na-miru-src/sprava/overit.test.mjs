@@ -3,10 +3,44 @@ import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {initial, validate, renderSite, Problem, photos} from './obsah.mjs';
+import {configured, sendNotification} from './posta.mjs';
+import {contact} from './spojeni.mjs';
 
 const read = file=>readFileSync(new URL('../../zahrada-na-miru/'+file,import.meta.url),'utf8');
 const home=read('index.html');
 const base=initial(home);
+test('Obě stránky nabízejí přímou poptávku včetně fotek',()=>{
+  for(const s of [home,read('kontakt/index.html')]){
+    assert.match(s,/id="formular" method="post"/);
+    assert.match(s,/type="file"[^>]+multiple/);
+    assert.match(s,/Odeslat poptávku/);
+    assert.doesNotMatch(s,/Připravit e-mail/);
+  }
+});
+test('Kontaktem může být e-mail nebo telefon',()=>{
+  assert.deepEqual(contact('00420 123 456 789'),{phone:'+420123456789'});
+  assert.deepEqual(contact('a+b@example.org'),{email:'a+b@example.org'});
+  for(const s of ['123','bez kontaktu','a@example.org\nBcc: b@example.org','a@example.org, b@example.org'])assert.equal(contact(s),null);
+});
+test('E-mail má pevného příjemce a soukromý odkaz. Bez nastavení zůstane v administraci.',async t=>{
+  assert.equal(configured({}),false);
+  const env={RESEND_API_KEY:'test',POPTAVKY_OD:'web@example.org'};
+  assert.ok(configured(env));
+  const item={id:crypto.randomUUID(),sluzba:'Údržba',obec:'Obec',jmeno:'Test',spojeni:'a@example.org',popis:'Posekat.',pocet:2};
+  const stub=t.mock.method(globalThis,'fetch',async()=>Response.json({id:'local'}));
+  assert.equal(await sendNotification(env,item,'https://example.org'),true);
+  const [url,options]=stub.mock.calls[0].arguments;
+  assert.equal(url,'https://api.resend.com/emails');
+  const msg=JSON.parse(options.body);
+  assert.deepEqual(msg.to,[base.email]);
+  assert.equal(msg.reply_to,item.spojeni);
+  assert.ok(msg.text.includes('/admin/#poptavka='+item.id));
+  assert.ok(!msg.attachments&&!msg.html);
+  assert.equal(options.headers['Idempotency-Key'],'zahrada/'+item.id);
+  stub.mock.mockImplementation(async()=>new Response(null,{status:503}));
+  assert.equal(await sendNotification(env,{...item,spojeni:'123456789'},'https://example.org'),false);
+  assert.ok(!JSON.parse(stub.mock.calls[1].arguments[1].body).reply_to);
+});
 const render=d=>renderSite(home,base,validate(d,base));
 const page=(site,slug)=>site.html(site.pages.find(p=>p.slug===slug));
 test('Výchozí web je shodný s původní statickou verzí',()=>{

@@ -1,4 +1,6 @@
 import {startAuthentication, startRegistration} from '@simplewebauthn/browser';
+import {shrink as scalePhoto} from './fotka.mjs';
+import {contact} from './spojeni.mjs';
 const app=document.querySelector('#app');
 const header=document.querySelector('header');
 const leave=document.querySelector('#leave');
@@ -6,6 +8,7 @@ const status=document.querySelector('#status');
 const modal=document.querySelector('dialog');
 const $=s=>document.querySelector(s);
 const paths={
+  mail:'M2 5h20v14H2zM2 5l10 8L22 5',
   arrow:'M9 5l7 7-7 7', back:'M19 12H5m7-7-7 7 7 7',
   outside:'M5 19 19 5M6 5h13v13',
   camera:'M3 6h4l2-3h6l2 3h4v14H3ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
@@ -32,6 +35,7 @@ const p=(s,cls='')=>el('p',cls,s);
 const h=(s)=>el('h1','',s);
 const fine=s=>p(s,'fine');
 let alertTimer,invite=new URLSearchParams(location.hash.slice(1)).get('pozvanka');
+let requested=new URLSearchParams(location.hash.slice(1)).get('poptavka');
 if(location.hash||location.search)history.replaceState(null,'','/admin/');
 let model,editor,dirty=false,locked=false,authTimer,away=0;
 const uid=bytes=>Array.from(crypto.getRandomValues(new Uint8Array(bytes)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -98,6 +102,10 @@ async function load(){
   const data=await api('stav');
   if(!data.csrf){signedOut();return}
   model=data;arm();home();
+  if(requested){
+    const id=requested;requested=null;
+    try{await detail(id)}catch(err){report(err)}
+  }
 }
 async function login(){
   if(!window.PublicKeyCredential)throw issue('Otevřete tuto stránku v Safari, Chromu nebo jiném prohlížeči s podporou přístupových klíčů.');
@@ -144,6 +152,7 @@ function home(){
   screen('',h('Správa webu'),
     el('section','banner',el('h2','','Hotová zakázka?'),button('Přidat realizaci',()=>jobForm(),'primary','camera')),
     el('div','links',
+      row('Poptávky',model.inbox?.open?'K vyřízení · '+model.inbox.open:'Zprávy a fotky od zákazníků','mail',()=>inbox()),
       row('Realizace',d.jobs.length?count(d.jobs.length,'zakázka','zakázky','zakázek'):'Fotky před a po, místo a popis','photo',jobs),
       row('Služby',count(d.services.length,'služba','služby','služeb')+' na webu','leaf',services),
       row('Texty na webu','Úvod, roční období, postup a časté dotazy','write',texts),
@@ -152,6 +161,49 @@ function home(){
     ),el('div','tools mobile-link',webLink));
 }
 const heading=(title,extra)=>el('div','heading',h(title),extra);
+const when=cas=>new Date(cas*1000).toLocaleString('cs-CZ',{timeZone:'Europe/Prague',dateStyle:'short',timeStyle:'short'});
+async function inbox(page=0){
+  const data=await api('poptavky',{action:'list',page});
+  if(!data.items.length&&page)return inbox(page-1);
+  if(!model)return;
+  model.inbox={open:data.open,ready:data.ready};
+  screen('editing',back(home),heading('Poptávky',button('Obnovit',()=>inbox(page),'quiet')),
+    !data.ready?p('E-mail zatím není připojený. Všechny poptávky najdete tady.','kicker'):null,
+    fine('Nevyřízené jsou nahoře. Zprávy a fotky jsou přístupné 90 dní.'),
+    data.items.length?el('div','links',...data.items.map(item=>row(
+      item.jmeno+' · '+item.obec,
+      (item.vyrizeno?'Vyřízeno':'K vyřízení')+' · '+item.sluzba+' · '+when(item.cas)+(item.email==='chyba'?' · E-mail se neodeslal':''),
+      item.pocet?'photo':'mail',()=>detail(item.id,page)))):el('div','empty',p('Zatím tu nejsou žádné poptávky.')),
+    page?button('Novější',()=>inbox(page-1),'quiet'):null,
+    data.more?button('Starší',()=>inbox(page+1),'quiet'):null);
+}
+async function detail(id,page=0,action='show'){
+  const item=await api('poptavky',{action,id});
+  if(!model)return;
+  const link=contact(item.spojeni);
+  const reply=el('a','primary',icon(link.email?'mail':'phone'),link.email?'Napsat e-mail':'Zavolat');
+  reply.href=link.email?'mailto:'+link.email:'tel:'+link.phone;
+  const done=button(item.vyrizeno?'Vrátit k vyřízení':'Označit jako vyřízenou',async()=>{
+    await api('poptavky',{action:item.vyrizeno?'open':'done',id});await inbox(page);
+  },'quiet','check');
+  const remove=button('Smazat poptávku',async()=>{
+    if(!await ask('Smazat poptávku?','Z administrace zmizí i přiložené fotky. Smazání nelze vrátit.','Smazat'))return;
+    await api('poptavky',{action:'delete',id});await inbox(page);
+  },'remove');
+  const sending=item.email==='odesilani'&&item.pokus*1000>Date.now()-90000;
+  const sent=item.email==='poslano';
+  const note=sent?'E-mail převzala odesílací služba.':!item.ready?'Odesílání na e-mail zatím není nastavené.':sending?'E-mail se odesílá.':item.email==='ceka'?'Uloženo v administraci.':'E-mail se nepodařilo odeslat.';
+  screen('editing inquiry',back(()=>inbox(page),'Poptávky'),heading(item.jmeno),el('div','stack',
+    p(when(item.cas)+' · '+(item.vyrizeno?'Vyřízeno':'K vyřízení'),'kicker'),
+    el('h2','',item.sluzba+' · '+item.obec),p(item.popis,'description'),p(item.spojeni),
+    el('div','actions',reply,done),
+    ...Array.from({length:item.pocet},(_,i)=>{
+      const img=el('img');img.alt='Fotografie zahrady '+(i+1);img.src='/admin/api/priloha/'+id+'/'+i;
+      return img;
+    }),fine(note),
+    !sent&&item.ready?button(sending?'Zkontrolovat stav':'Poslat na e-mail pana Kusého',()=>detail(id,page,sending?'show':'retry'),'quiet'):null,
+    remove));
+}
 function jobs(){
   const d=model.content;
   screen('editing',back(home),heading('Realizace',button('Přidat realizaci',()=>jobForm(),'primary','add')),
@@ -356,39 +408,7 @@ function faqForm(){
   s.form.append(field(s.content.text,'faqTitle','Nadpis',{max:135}),pairFields(s.content.faq,['Otázka','Odpověď'],{min:1,add:'Přidat otázku'}));
   draw(s);
 }
-// Fotku přepočítáme v zařízení. Do úložiště odejde jen zmenšený snímek bez původních metadat.
-async function shrink(file){
-  if(file.size>30000000 || !/^image\/(jpeg|png|webp|heic|heif|avif)$/i.test(file.type))throw issue('Vyberte fotku JPG, PNG nebo WebP do 30 MB.');
-  const url=URL.createObjectURL(file),img=new Image();
-  try{
-    img.src=url;
-    try{await img.decode()}catch{throw issue('Tuto fotku telefon nepřečetl. Zkuste ji uložit jako JPG.')}
-    if(img.naturalWidth*img.naturalHeight>65000000)throw issue('Fotka je příliš velká. Vyberte prosím menší.');
-    const canvas=el('canvas'),ctx=canvas.getContext('2d',{alpha:false});
-    for(const edge of [1520,1200,900]){
-      const scale=Math.min(1,edge/Math.max(img.naturalWidth,img.naturalHeight));
-      canvas.width=Math.round(img.naturalWidth*scale);canvas.height=Math.round(img.naturalHeight*scale);
-      ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
-      const photo=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.84));
-      if(photo&&photo.size<=540000)return cleanJPEG(new Uint8Array(await photo.arrayBuffer()));
-    }
-    throw issue('Zkuste prosím menší fotografii.');
-  }finally{URL.revokeObjectURL(url)}
-}
-function cleanJPEG(data){
-  const parts=[data.slice(0,2)];
-  let i=2;
-  while(i+4<data.length && data[i]===255){
-    const type=data[i+1];
-    if(type===218)break;
-    const end=i+2+256*data[i+2]+data[i+3];
-    if(end<=i+2||end>data.length)throw issue('Poškozený obrázek.');
-    if(type<224 || type>239 && type!==254)parts.push(data.slice(i,end));
-    i=end;
-  }
-  parts.push(data.slice(i));
-  return new Blob(parts,{type:'image/jpeg'});
-}
+const shrink=file=>scalePhoto(file,issue);
 function picker(obj,key,label,required=false){
   const fieldset=el('fieldset','',el('legend','',label));
   const input=el('input');input.type='file';input.accept='image/*';input.hidden=true;

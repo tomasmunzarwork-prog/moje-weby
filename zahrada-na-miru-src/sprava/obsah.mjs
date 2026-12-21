@@ -164,6 +164,7 @@ function homePage(home,data,base) {
       .replace(/<p>.*?<\/p>/g,()=>'<p>'+prose(n++?season.work:season.intro)+'</p>')
       .replace(/<ul>[\s\S]*?<\/ul>/,()=>'<ul>'+items(season.points)+'</ul>');
   });
+  html=html.replace('Fotky můžete přiložit přímo v e-mailu.','Fotky můžete přiložit přímo k poptávce.');
   const list=data.services;
   if(!same(list,base.services)){
     const icons=new Map([...home.matchAll(cardPattern)].map(([block,id])=>[id,block.match(/<summary>(<svg.*?<\/svg>)/)[1]]));

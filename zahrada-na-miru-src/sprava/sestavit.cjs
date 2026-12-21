@@ -12,6 +12,7 @@ const common = {
   define:{__LOCAL__:JSON.stringify(local)},logLevel:'info'
 };
 (async()=>{
+  await build({...common,format:'iife',entryPoints:[join(__dirname,'formular.mjs')],outfile:join(out,'kontakt.js')});
   await build({...common,format:'esm',entryPoints:[join(__dirname,'worker.mjs')],outfile:join(out,'_worker.js')});
   await build({...common,format:'iife',entryPoints:[join(__dirname,'panel.mjs')],outfile:join(out,'admin/sprava.js')});
 })().catch(()=>process.exitCode=1);

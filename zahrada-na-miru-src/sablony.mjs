@@ -232,7 +232,7 @@ function referencePage() {
     <section class="guide" id="fotky"><div class="wrap">
       <p class="label">K poptávce</p>
       <h2>Jak zahradu vyfotit pro poptávku</h2>
-      <p class="overview">Na těchto ilustračních snímcích vám ukážu, co na své zahradě vyfotit. Fotky mi pak můžete poslat e-mailem.</p>
+      <p class="overview">Na těchto ilustračních snímcích vám ukážu, co na své zahradě vyfotit. Fotky pak můžete přiložit přímo k poptávce.</p>
       <div class="examples">
         ${guide.map(([src,alt,label,copy], i) => `<div>
           ${photoLink('/assets/' + src + '-880.avif', alt, 'Zvětšit', '/assets/' + src + '-480.avif', !!zakazky.length, i === 0)}

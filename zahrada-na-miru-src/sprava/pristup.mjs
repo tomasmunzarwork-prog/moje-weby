@@ -27,7 +27,7 @@ export function checkOrigin(req,site) {
   const meta=req.headers.get('Sec-Fetch-Site');
   check(req.method==='POST' && req.headers.get('Origin')===site &&
     (!meta || meta==='same-origin') && req.headers.get('X-Zahrada')==='1',
-    'Požadavek je možné poslat pouze z administrace.',403);
+    'Požadavek je možné poslat pouze přímo z webu.',403);
 }
 
 async function throttle(db,request) {

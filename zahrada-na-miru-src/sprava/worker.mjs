@@ -1,12 +1,13 @@
 import home from '../../zahrada-na-miru/index.html';
 import {spusteno} from '../web.mjs';
+import {receive, inbox, privatePhoto, cleanup, summary} from './poptavky.mjs';
 import {initial, renderSite, origin, Problem, check} from './obsah.mjs';
 import {checkOrigin, begin, finish, identify, signOut} from './pristup.mjs';
 import {initialize, dashboard, latest, snapshot, storePhoto, getPhoto, prepareContent, publish, tidy} from './uloziste.mjs';
 
 const base=initial(home);
 const site=__LOCAL__?'http://localhost:8791':origin;
-const pagePolicy="default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'";
+const pagePolicy="default-src 'self'; img-src 'self' blob:; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'";
 const policy = [
   "default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self' blob:",
   "font-src 'self'", "connect-src 'self'", "frame-src 'self'", "base-uri 'none'",
@@ -49,10 +50,10 @@ async function body(req,limit,type='application/json') {
   return data;
 }
 
-async function admin(req,db,path,ctx) {
+async function admin(req,db,path,ctx,env) {
   check(db,'Správa webu zatím není připojená k databázi.',503);
-  const status=path==='stav';
-  if(status)check(req.method==='GET','Nepovolená metoda.',405);
+  const status=path==='stav',attachment=path.match(/^priloha\/([a-f0-9-]{36})\/([012])$/);
+  if(status||attachment)check(req.method==='GET','Nepovolená metoda.',405);
   else checkOrigin(req,site);
   await initialize(db,base);
   if(path==='zacatek'||path==='potvrzeni'){
@@ -60,9 +61,11 @@ async function admin(req,db,path,ctx) {
     const result=path==='zacatek'?await begin(db,req,site,data.code):await finish(db,req,site,data.response);
     return json(result.body,200,result.cookies);
   }
-  const user=await identify(db,req,!status);
-  if(status)return json(user?await dashboard(db,user):{signedIn:false});
+  const user=await identify(db,req,!status&&!attachment);
+  if(status)return json(user?{...await dashboard(db,user),inbox:await summary(env)}:{signedIn:false});
   check(user,'Přihlášení vypršelo. Přihlaste se znovu.',401);
+  if(attachment)return privatePhoto(db,attachment,privateHeaders);
+  if(path==='poptavky')return json(await inbox(env,await body(req,512),site));
   if(path==='odhlasit'){
     const result=await signOut(db,user);
     return json(result.body,200,result.cookies);
@@ -80,7 +83,7 @@ async function admin(req,db,path,ctx) {
       .replace(/<noscript>[\s\S]*?<\/noscript>/gi,'')
       .replace(/<dialog\b[\s\S]*?<\/dialog>/gi,'')
       .replace(/(<button class="toggle"[^>]+) hidden>/,'$1>')
-      .replace('autocomplete="off" hidden','autocomplete="off"');
+      .replace('id="formular" method="post" hidden','id="formular" method="post"');
     return json({html});
   }
   const rev=await publish(db,draft,data,user);
@@ -139,7 +142,7 @@ export default {
       if(path==='/admin'||path.startsWith('/admin/')){
         check(url.origin===site,'Administraci otevřete na hlavní adrese webu.',404);
         if(path==='/admin')return Response.redirect(site+'/admin/',308);
-        if(path.startsWith('/admin/api/'))return await admin(req,db,path.slice(11),ctx);
+        if(path.startsWith('/admin/api/'))return await admin(req,db,path.slice(11),ctx,env);
         if(path==='/admin/index.html')return Response.redirect(site+'/admin/',308);
         check(['/admin/','/admin/sprava.css','/admin/sprava.js'].includes(path) && ['GET','HEAD'].includes(req.method),'Nenalezeno.',404);
         const res=await env.ASSETS.fetch(req);
@@ -147,6 +150,14 @@ export default {
         for(const [k,v] of Object.entries(privateHeaders))headers.set(k,v);
         return new Response(res.body,{status:res.status,headers});
       }
+      if(path==='/api/poptavka'){
+        check(url.origin===site&&db,'Formulář není dostupný. Zavolejte mi prosím.',503);
+        checkOrigin(req,site);
+        await initialize(db,base);
+        await receive(req,env,ctx,site,body);
+        return json({ok:true});
+      }
+      if(path==='/' && url.origin===site && db)ctx.waitUntil(cleanup(db).catch(()=>{}));
       if(path.startsWith('/fotografie/')){
         const match=path.match(/^\/fotografie\/([a-f0-9]{64})\.jpg$/);
         check(match && url.origin===site,'Nenalezeno.',404);

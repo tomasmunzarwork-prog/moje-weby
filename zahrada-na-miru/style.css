@@ -123,6 +123,16 @@ textarea{resize:vertical;min-height:7rem}
 ::placeholder{color:#626d62}
 .hint,[role=status]{font-size:.93rem;color:#495c49}
 .hint{margin-bottom:1.25rem}
+.attachments{margin-bottom:1rem}
+.attachments .hint{display:block;margin:.2rem 0}
+.attachments button{color:var(--green);min-height:44px}
+#snimky{display:flex;flex-wrap:wrap;gap:.7rem}
+#snimky img{width:5rem;height:4rem;border-radius:.6rem;object-fit:cover}
+#snimky button{display:grid;place-items:center;gap:.25rem;font-size:.88rem}
+#formular [role=status]{overflow-wrap:anywhere}
+#formular [role=status].error{color:#8e321e}
+#formular[aria-busy=true] button{opacity:.7;cursor:wait}
+.seasons details[open] small{font-weight:700}
 [role=status]:not(:empty){margin-top:1rem}
 footer{padding-block:2.1rem;font-size:.9rem;gap:.75rem;flex-wrap:wrap}
 footer nav{gap:1.4rem}

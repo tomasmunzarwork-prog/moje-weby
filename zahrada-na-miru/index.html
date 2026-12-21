@@ -261,7 +261,7 @@
       <div><p class="label">Časté dotazy</p><h2 id="otazky">Co vás zajímá</h2></div>
       <div class="list">
 <details><summary>Kolik bude práce stát?<svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><p>Cena záleží na rozsahu práce, stavu pozemku a přístupu na zahradu. Nejraději si místo prohlédnu osobně. Kalkulaci připravím zdarma a nezávazně.</p></details>
-<details><summary>Co si mám připravit k poptávce?<svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><p>Stačí obec a stručný popis práce. U trávníku pomůže přibližná plocha, u živého plotu délka a výška. Fotky můžete přiložit přímo v e-mailu. <a href="/reference/#fotky">Jaké fotky mi pomohou?</a></p></details>
+<details><summary>Co si mám připravit k poptávce?<svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><p>Stačí obec a stručný popis práce. U trávníku pomůže přibližná plocha, u živého plotu délka a výška. Fotky můžete přiložit přímo k poptávce. <a href="/reference/#fotky">Jaké fotky mi pomohou?</a></p></details>
 <details><summary>Domluvíme se i na pravidelné údržbě?<svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><p>Ano. Při obhlídce se domluvíme, jak často budu jezdit a&nbsp;které práce mi chcete přenechat. Podívejte se, <a href="#sezony">jak se o&nbsp;zahradu postarám během roku</a>.</p></details></div>
     </section>
     <section class="contact" id="poptavka" aria-labelledby="kontakt">
@@ -275,7 +275,7 @@
             <a href="mailto:jirka.kusy@centrum.cz" id="mail"><svg aria-hidden="true" class="icon mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></svg> jirka.kusy@centrum.cz</a>
           </address>
         </div>
-        <form id="formular" autocomplete="off" hidden>
+        <form id="formular" method="post" hidden>
           <div class="pair">
             <label>Služba<select name="sluzba" required>
               <option value="">Vyberte službu</option>
@@ -295,16 +295,20 @@
             <label>Obec<input name="obec" autocomplete="address-level2" placeholder="Město nebo obec…" required maxlength="100"></label>
           </div>
           <label>Co potřebujete udělat?<textarea name="popis" rows="4" placeholder="Např. posekat 400 m² trávy…" required maxlength="1200"></textarea></label>
-          <p class="hint">Zprávu si nejdřív zkontrolujete. Odešlete ji až ve své e‑mailové aplikaci, kde můžete přiložit i&nbsp;fotky.</p>
-          <button type="submit" class="btn">Připravit e-mail <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-          <div id="preview" hidden>
-            <label>Text poptávky<textarea id="message" name="zprava" rows="6" readonly></textarea></label>
-            <div class="actions">
-              <a class="btn" id="send">Otevřít e-mail <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-              <button type="button" class="link" id="copy">Zkopírovat text</button>
-            </div>
-            <p role="status"></p>
+          <div class="pair">
+            <label>Vaše jméno<input name="jmeno" autocomplete="name" required maxlength="80" placeholder="Jméno a příjmení"></label>
+            <label>Telefon nebo e-mail<input name="spojeni" required maxlength="160" placeholder="Kam se vám ozvu?" autocapitalize="off" spellcheck="false"></label>
           </div>
+          <label hidden>Web<input name="web" tabindex="-1" autocomplete="off"></label>
+          <div class="attachments">
+            <input id="fotky" hidden type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif" multiple>
+            <button type="button" class="link" id="priloz" aria-describedby="omezeni">+ Přidat fotky</button>
+            <span class="hint" id="omezeni">Nepovinné, nejvýše 3 fotky po 30 MB.</span>
+            <div id="snimky"></div>
+          </div>
+          <p class="hint">Údaje a fotky použiji jen k vyřízení poptávky. Fotky se na webu nezveřejní. V administraci se poptávka uchová nejvýše 90 dní.</p>
+          <button type="submit" class="btn">Odeslat poptávku <svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <p role="status" tabindex="-1"></p>
         </form>
         <noscript>Napište mi přímo na <a href="mailto:jirka.kusy@centrum.cz">jirka.kusy@centrum.cz</a>. Stačí uvést obec a popis práce.</noscript>
       </div>
