@@ -1,7 +1,7 @@
 import home from '../../zahrada-na-miru/index.html';
 import {spusteno} from '../web.mjs';
 import {receive, inbox, privatePhoto, cleanup, summary} from './poptavky.mjs';
-import {initial, renderSite, origin, Problem, check} from './obsah.mjs';
+import {initial, renderSite, origin, Problem, check, readContent} from './obsah.mjs';
 import {checkOrigin, begin, finish, identify, signOut} from './pristup.mjs';
 import {initialize, dashboard, latest, snapshot, storePhoto, getPhoto, prepareContent, publish, tidy} from './uloziste.mjs';
 
@@ -62,7 +62,7 @@ async function admin(req,db,path,ctx,env) {
     return json(result.body,200,result.cookies);
   }
   const user=await identify(db,req,!status&&!attachment);
-  if(status)return json(user?{...await dashboard(db,user),inbox:await summary(env)}:{signedIn:false});
+  if(status)return json(user?{...await dashboard(db,user,base),inbox:await summary(env)}:{signedIn:false});
   check(user,'Přihlášení vypršelo. Přihlaste se znovu.',401);
   if(attachment)return privatePhoto(db,attachment,privateHeaders);
   if(path==='poptavky')return json(await inbox(env,await body(req,512),site));
@@ -119,7 +119,7 @@ async function publicSite(req,env,url) {
   catch {return env.ASSETS.fetch(req)}
   if(!row||row.cislo===1)return env.ASSETS.fetch(req);
   if(saved?.rev!==row.cislo||saved.source!==row.obsah) {
-    saved={rev:row.cislo,source:row.obsah,website:renderSite(home,base,JSON.parse(row.obsah))};
+    saved={rev:row.cislo,source:row.obsah,website:renderSite(home,base,readContent(row.obsah,base))};
   }
   const pages=saved.website;
   const xml=path==='/sitemap.xml';

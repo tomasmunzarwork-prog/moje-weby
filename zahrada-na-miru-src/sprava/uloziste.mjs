@@ -1,5 +1,5 @@
 import schema from './schema.sql';
-import {check, photos, photoId, validate} from './obsah.mjs';
+import {check, photos, photoId, validate, readContent} from './obsah.mjs';
 import {sql, now, hash} from './pristup.mjs';
 
 let ready;
@@ -15,13 +15,13 @@ export async function initialize(db, base) {
 }
 
 export const latest = db=>db.prepare('SELECT cislo,obsah FROM verze ORDER BY cislo DESC LIMIT 1').first();
-export async function dashboard(db,user) {
+export async function dashboard(db,user,base) {
   const [active,versions]=await db.batch([
     db.prepare('SELECT cislo,obsah FROM verze ORDER BY cislo DESC LIMIT 1'),
     db.prepare('SELECT cislo,cas,popis FROM verze WHERE cislo=1 OR cislo IN (SELECT cislo FROM verze ORDER BY cislo DESC LIMIT 20) ORDER BY cislo DESC')
   ]);
   const row=active.results[0];
-  return {rev:row.cislo,content:JSON.parse(row.obsah),history:versions.results,csrf:user.csrf};
+  return {rev:row.cislo,content:readContent(row.obsah,base),history:versions.results,csrf:user.csrf};
 }
 
 export async function snapshot(db,rev) {

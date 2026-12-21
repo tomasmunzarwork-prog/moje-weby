@@ -24,7 +24,7 @@ const shortPhone = phoneNumber.slice(-9).match(/.{3}/g).join(' ');
 const email = contact.match(/href="mailto:([^"]+)"/)[1];
 const homePage = {
   slug: '', name: siteName, title: 'Realizace a údržba zahrad | Jiří Kusý',
-  description: 'Zakládám a udržuji zahrady po celé České republice. Postarám se o trávník, živý plot, prořez i rizikové kácení. Nezávazná kalkulace zdarma.'
+  description: 'Od roku 2018 zakládám a udržuji soukromé zahrady i firemní areály ve východních a středních Čechách. Zajišťuji také rizikové kácení a prořez stromů.'
 };
 const gallery = {
   slug: 'reference', name: 'Reference', title: 'Reference a ukázky zahradnických prací | Jiří Kusý',
@@ -32,18 +32,18 @@ const gallery = {
 };
 const inquiry = {
   slug: 'kontakt', name: 'Kontakt', title: 'Kontakt a nezávazná poptávka | Zahradník Jiří Kusý',
-  description: `Zavolejte na ${shortPhone} nebo mi napište na ${email}. Pracuji po celé České republice. Domluvíme obhlídku a kalkulaci připravím zdarma.`
+  description: `Zavolejte na ${shortPhone} nebo mi napište na ${email}. Pracuji ve východních a středních Čechách. Nezávaznou kalkulaci připravím zdarma.`
 };
 const notFound = {
   slug: '404', name: 'Stránka nenalezena', title: 'Stránka nenalezena | Vše kolem zahrady',
   description: 'Hledaná stránka tu není. Přejděte na přehled zahradnických služeb nebo kontaktujte Jiřího Kusého.'
 };
 const pages = [homePage, ...services, gallery, inquiry];
-const country = { '@type': 'Country', name: 'Česká republika' };
+const regions = ['Východní Čechy', 'Střední Čechy'].map(name => ({ '@type': 'Place', name }));
 const business = {
   '@type': 'HomeAndConstructionBusiness', '@id': origin + '/#zahradnik',
   name: 'Jiří Kusý – Vše kolem zahrady', url: origin + '/', telephone: phoneNumber,
-  email, areaServed: country, image: origin + '/assets/uvod.webp'
+  email, areaServed: regions, image: origin + '/assets/uvod.webp'
 };
 const website = {
   '@type': 'WebSite', '@id': origin + '/#web', name: siteName,
@@ -61,7 +61,7 @@ function schema(page, url, image) {
     entry.mainEntity = { '@id': url + '#sluzba' };
     graph.push({
       '@type': 'Service', ...entry.mainEntity, url, name: page.name, serviceType: page.name,
-      description: page.description, areaServed: country, provider: { '@id': business['@id'] }, image
+      description: page.description, areaServed: regions, provider: { '@id': business['@id'] }, image
     });
   }
   if (page !== homePage) {
@@ -251,9 +251,8 @@ function referencePage() {
 function contactPage() {
   const formSection = contact
     .replace('<div class="wrap split">', `<div class="wrap">${crumbs(inquiry)}</div><div class="wrap split">`)
-    .replace('<p class="label">Kontakt</p>', '<p class="label">Působím po celé České republice</p>')
-    .replace(/<h2 id="kontakt">.*?<\/h2>/, '<h1 id="kontakt">Kontakt a <em>poptávka</em></h1>')
-    .replace('Zavolejte nebo napište, kde zahrada je a&nbsp;co potřebuje.', 'Napište mi, kde máte zahradu, s&nbsp;čím potřebujete pomoct a&nbsp;kdy se vám práce hodí.');
+    .replace('<p class="label">Kontakt</p>', '<p class="label">Působím ve východních a středních Čechách</p>')
+    .replace(/<h2 id="kontakt">.*?<\/h2>/, '<h1 id="kontakt">Kontakt a <em>poptávka</em></h1>');
   return `<main id="obsah">
     ${formSection}
     <section class="wrap split contact-help">

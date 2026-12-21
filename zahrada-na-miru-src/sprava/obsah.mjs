@@ -10,7 +10,7 @@ export class Problem extends Error {
 export function check(value, msg = 'Zkontrolujte vyplněné údaje.', status) {
   if (!value) throw new Problem(msg, status);
 }
-const plain = html => html.replace(/<[^>]*>/g, '').replaceAll('&nbsp;', ' ').replaceAll('&amp;', '&').trim();
+const plain = html => html.replaceAll('<br><br>', '\n\n').replace(/<[^>]*>/g, '').replaceAll('&nbsp;', ' ').replaceAll('&amp;', '&').trim();
 const readText = s => plain(s[1]);
 const cardPattern = /<details id="([\w-]+)" name="sluzby"[^>]*>[\s\S]*?<\/details>/g;
 const seasonPattern = /<details id="([\w-]+)" name="sezony"[^>]*>[\s\S]*?<\/details>/g;
@@ -53,6 +53,20 @@ export function initial(home) {
     services:cards, jobs:[]
   };
   return validate(data, data);
+}
+
+// Starší uložené verze mohou mít ještě původní výchozí odstavce.
+export function readContent(json,base){
+  const data=JSON.parse(json);
+  const previous={
+    lead:'Jsem Jiří Kusý. Založím vám zahradu a postarám se o ni po celý rok. Zajistím i rizikové kácení.',
+    servicesNote:'Postarám se o vaši zahradu od založení nového trávníku přes pravidelnou sezónní údržbu až po rizikové kácení a úpravy kolem domu.',
+    contactNote:'Zavolejte nebo napište, kde zahrada je a co potřebuje. Domluvíme si obhlídku a kalkulaci vám připravím zdarma.'
+  };
+  for(const [key,value] of Object.entries(previous)){
+    if(data.text[key]===value)data.text[key]=base.text[key];
+  }
+  return data;
 }
 
 // Z klienta přebíráme jen vyjmenovaná pole, nikdy HTML, odkazy ani názvy souborů.
@@ -104,6 +118,7 @@ export function validate(data, base) {
   });
   check(new Set(jobs.map(j=>j.id)).size === jobs.length);
   const text=mapped(base.text,(_,key)=>str(data.text[key],['title','highlight'].includes(key)?60:key.endsWith('Title')?135:650));
+  text.servicesNote=data.text.servicesNote.trim().split(/\r?\n\s*\n/).map(s=>str(s,650)).join('\n\n');
   const seasons=list(data.seasons,4,4,(s,i)=>{
     check(s && s.id === base.seasons[i].id);
     return {id:s.id,title:str(s.title,135),intro:str(s.intro),work:str(s.work),points:bulletList(s.points)};
@@ -138,7 +153,7 @@ function homePage(home,data,base) {
   const t = data.text;
   html = html.replace(/<h1 id="uvod">.*?<\/h1>/,()=>'<h1 id="uvod">'+esc(t.title)+' <br><em>'+esc(t.highlight)+'</em></h1>');
   for(const [key,re] of Object.entries(tags)){
-    if(t[key]!==base.text[key])html=html.replace(re,(whole,old)=>whole.replace(old,()=>prose(t[key])));
+    if(t[key]!==base.text[key])html=html.replace(re,(whole,old)=>whole.replace(old,()=>prose(t[key]).replaceAll('\n\n','<br><br>')));
   }
   let index=0;
   html=html.replace(processPattern,(block)=>{
